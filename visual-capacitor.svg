@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+<rect width="520" height="320" rx="28" fill="#071722"/>
+<ellipse cx="260" cy="80" rx="90" ry="35" fill="#d7e1e6" stroke="#7a8f9b" stroke-width="4"/>
+<rect x="170" y="80" width="180" height="155" fill="#c8d4da" stroke="#7a8f9b" stroke-width="4"/>
+<ellipse cx="260" cy="235" rx="90" ry="35" fill="#aebdc5" stroke="#7a8f9b" stroke-width="4"/>
+<rect x="200" y="30" width="22" height="70" rx="7" fill="#dbe5ea"/><rect x="249" y="30" width="22" height="70" rx="7" fill="#dbe5ea"/><rect x="298" y="30" width="22" height="70" rx="7" fill="#dbe5ea"/>
+<text x="188" y="23" font-family="Arial" font-size="16" fill="#fff">C</text><text x="247" y="23" font-family="Arial" font-size="16" fill="#fff">FAN</text><text x="295" y="23" font-family="Arial" font-size="16" fill="#fff">HERM</text>
+<text x="205" y="165" font-family="Arial" font-size="26" font-weight="700" fill="#0a3144">45/5 µF</text><text x="206" y="196" font-family="Arial" font-size="18" fill="#0a3144">440 VAC</text>
+</svg>

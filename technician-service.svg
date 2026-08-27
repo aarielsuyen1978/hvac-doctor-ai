@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+<defs>
+  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+    <stop offset="0" stop-color="#163b53"/>
+    <stop offset="1" stop-color="#071b28"/>
+  </linearGradient>
+  <linearGradient id="shirt" x1="0" x2="1">
+    <stop offset="0" stop-color="#18bde7"/>
+    <stop offset="1" stop-color="#0877ad"/>
+  </linearGradient>
+</defs>
+<rect width="400" height="260" rx="28" fill="url(#bg)"/>
+<circle cx="322" cy="55" r="58" fill="#20c7ff" opacity=".12"/>
+<circle cx="85" cy="225" r="70" fill="#ff8a32" opacity=".10"/>
+<g transform="translate(78 22)">
+  <circle cx="122" cy="68" r="45" fill="#d6a171"/>
+  <path d="M78 68c3-40 27-58 56-54 25 4 37 19 37 39-20-6-45-10-93 15z" fill="#0a2230"/>
+  <path d="M73 55h101l-11-27c-28-17-60-15-82 9z" fill="#1db9e5"/>
+  <rect x="87" y="103" width="70" height="18" rx="9" fill="#d6a171"/>
+  <path d="M46 216c6-61 33-100 77-100s73 38 80 100z" fill="url(#shirt)"/>
+  <path d="M111 118h24l11 98h-46z" fill="#0c2a3b" opacity=".42"/>
+  <rect x="31" y="146" width="48" height="18" rx="9" fill="#d6a171" transform="rotate(-18 31 146)"/>
+  <path d="M27 157l-16-7 20-47 15 7z" fill="#aebcc5"/>
+  <circle cx="22" cy="157" r="11" fill="#738894"/>
+  <path d="M165 139l48-23 9 17-48 23z" fill="#d6a171"/>
+  <rect x="207" y="97" width="16" height="59" rx="8" fill="#becbd3" transform="rotate(26 207 97)"/>
+  <circle cx="221" cy="96" r="13" fill="none" stroke="#becbd3" stroke-width="7"/>
+  <circle cx="108" cy="71" r="4" fill="#1a2831"/>
+  <circle cx="139" cy="71" r="4" fill="#1a2831"/>
+  <path d="M111 90c9 8 20 8 29 0" fill="none" stroke="#8a4f38" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="translate(25 23)">
+  <circle cx="34" cy="34" r="28" fill="#0e2d40" stroke="#25c8ff" stroke-width="2"/>
+  <path d="M34 12v44M12 34h44M19 19l30 30M49 19L19 49" stroke="#d8f6ff" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="24" y="238" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#e9f7ff">Professional HVAC Service</text>
+</svg>

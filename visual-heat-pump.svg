@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+<rect width="520" height="320" rx="28" fill="#071722"/>
+<rect x="120" y="65" width="280" height="200" rx="25" fill="#b6c5cc" stroke="#657e8b" stroke-width="5"/>
+<circle cx="260" cy="165" r="73" fill="#243d4b"/><circle cx="260" cy="165" r="19" fill="#7b909b"/>
+<g fill="#8ba2ae"><path d="M260 92c35 7 50 30 41 53-8 19-29 26-50 19z"/><path d="M333 165c-7 35-30 50-53 41-19-8-26-29-19-50z"/><path d="M260 238c-35-7-50-30-41-53 8-19 29-26 50-19z"/><path d="M187 165c7-35 30-50 53-41 19 8 26 29 19 50z"/></g>
+<text x="191" y="298" font-family="Arial" font-size="20" fill="#fff">HEAT PUMP UNIT</text>
+</svg>

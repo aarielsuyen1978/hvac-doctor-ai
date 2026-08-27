@@ -1,0 +1,2019 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#06131f"><link rel="manifest" href="manifest.webmanifest"><title>HVAC Doctor AI</title><style>:root{--bg:#06131f;--c:#0d2233;--b:#20c7ff;--t:#f5fbff;--m:#9eb4c4}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#06131f,#081a28);color:var(--t);font-family:Arial,sans-serif}.app{max-width:560px;margin:auto;min-height:100vh;padding:15px 18px 90px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:21px}.brand-logo{height:54px;width:auto;max-width:240px;display:block;border-radius:10px}.brand span{color:var(--b)}select,button{border-radius:12px;padding:10px;border:1px solid #24506a;background:#17364b;color:#fff;font-weight:700}button{cursor:pointer}.primary{background:var(--b);color:#03111a;border:0}.gold{background:#ffd166;color:#201600;border:0}.hero,.card,.result{background:var(--c);border:1px solid #17364a;border-radius:20px;padding:17px;margin-top:14px}.hero{background:radial-gradient(circle at 80% 0,#0d5270,#0d2638 45%,#0b1b2a)}h1{font-size:29px}.muted{color:var(--m);line-height:1.45}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{width:100%;margin-top:10px}.scan{height:245px;border:2px dashed #2bcaff55;border-radius:20px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}.scan .overlay{position:absolute;inset:28px;border:2px solid var(--b);border-radius:18px}.prob{height:9px;background:#193447;border-radius:9px}.prob i{display:block;width:82%;height:100%;background:var(--b);border-radius:9px}.tech{display:flex;gap:10px;align-items:center}.avatar{font-size:28px}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:#071522ee;display:grid;grid-template-columns:repeat(5,1fr);padding:7px}.nav button{border:0;background:none;font-size:10px}.hidden{display:none}.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#17364b;padding:12px;border-radius:12px;display:none;z-index:20}.shopgrid{display:grid;gap:12px}.product{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center}.product img{width:88px;height:88px;object-fit:cover;border-radius:12px;background:#071522}.price{font-size:19px;font-weight:900;color:#75e7a2}.stock{font-size:12px;color:#9eb4c4}.store-status{padding:10px 12px;border-radius:12px;background:#102b3d;margin:10px 0;color:#c6d7e2}.disabled{opacity:.55;pointer-events:none}html{-webkit-text-size-adjust:100%;touch-action:manipulation}body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}button,.btn,select,input,textarea{min-height:44px}.bottom-nav{padding-bottom:env(safe-area-inset-bottom);height:auto;min-height:68px}main{max-width:760px;margin:0 auto}@media(max-width:640px){.brand-logo{height:46px;max-width:210px}header{position:sticky;top:0;z-index:20;padding-top:calc(10px + env(safe-area-inset-top))}.brand{font-size:18px}main{padding:14px 12px 24px}.grid{grid-template-columns:1fr!important;gap:10px}.card{border-radius:16px;padding:15px}.btn,button{font-size:16px}.bottom-nav button{font-size:12px;min-width:0;padding:9px 5px}}
+/* v8 Commerce */
+:root{--commerce-card:#0f2230;--commerce-line:#21465d;--commerce-accent:#25c8ff;--commerce-warm:#ff8a32}
+.hero-commerce{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;background:linear-gradient(135deg,#0b1f2e,#0e3447 58%,#0b2332);border:1px solid var(--commerce-line);border-radius:24px;padding:18px;box-shadow:0 18px 45px rgba(0,0,0,.28);overflow:hidden;position:relative;margin-top:14px}
+.hero-commerce:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-55px;top:-70px;background:radial-gradient(circle,#25c8ff55,transparent 65%)}
+.hero-commerce h1{margin:0 0 8px;font-size:30px;line-height:1.05}.hero-commerce p{margin:0 0 14px;color:#b9cad5}.hero-logo{display:grid;place-items:center;z-index:1}.hero-logo img{width:130px;height:130px;object-fit:cover;border-radius:26px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.quick-action{background:var(--commerce-card);border:1px solid var(--commerce-line);border-radius:16px;padding:12px 8px;text-align:center;color:white}.quick-action b{display:block;font-size:22px;margin-bottom:4px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}.section-head h2{margin:0;font-size:19px}.section-head button{background:none;border:0;color:var(--commerce-accent);font-weight:700}
+.category-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.category-row::-webkit-scrollbar{display:none}.category-chip{white-space:nowrap;background:#102a3a;border:1px solid #21495e;border-radius:999px;padding:10px 13px;color:#dff6ff;font-size:13px}
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.product-tile{background:var(--commerce-card);border:1px solid var(--commerce-line);border-radius:18px;padding:12px;display:flex;flex-direction:column;min-height:210px}.product-media{height:110px;border-radius:14px;background:linear-gradient(135deg,#163449,#0d1e2b);display:grid;place-items:center;overflow:hidden;margin-bottom:10px}.product-media img{width:100%;height:100%;object-fit:cover}.product-media .fallback{font-size:42px}.product-tile h3{font-size:14px;margin:7px 0 6px}.product-meta{color:#90a7b6;font-size:12px;margin-bottom:8px}.product-price{font-size:18px;font-weight:900;margin-top:auto}.product-actions{display:flex;gap:8px;margin-top:10px}.product-actions button{flex:1}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#12394b;color:#9de9ff}.commerce-search{display:flex;gap:8px;background:#0d2130;border:1px solid #21475c;border-radius:16px;padding:8px 10px;margin-top:14px}.commerce-search input{flex:1;background:transparent;border:0;color:white;outline:none;min-height:40px}.commerce-note{background:#102735;border:1px solid #23475a;border-radius:16px;padding:13px;color:#b8cbd7;font-size:13px}.cart-pill{display:inline-flex;align-items:center;gap:6px;background:#17384d;border:1px solid #28546c;border-radius:999px;padding:8px 11px;font-size:12px}
+@media(max-width:640px){.hero-commerce{grid-template-columns:1fr .42fr;padding:16px}.hero-commerce h1{font-size:25px}.hero-logo img{width:92px;height:92px;border-radius:20px}.quick-actions{grid-template-columns:repeat(4,1fr);gap:7px}.quick-action{padding:10px 5px;font-size:11px}.quick-action b{font-size:20px}.product-grid{grid-template-columns:1fr 1fr;gap:9px}.product-tile{padding:10px;min-height:200px}.product-media{height:96px}}
+
+
+/* v8.3 stability + mobile text */
+button,.quick-action,.category-chip,.nav button{
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  hyphens:none!important;
+}
+.category-chip{white-space:nowrap!important;flex:0 0 auto}
+.category-row{overflow-x:auto!important;padding-right:18px!important}
+.quick-action span{white-space:normal!important}
+.quick-action{min-width:0!important}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.role-card{background:#0f2230;border:1px solid #21465d;border-radius:18px;padding:16px;text-align:left;color:#fff}
+.role-card .role-icon{font-size:34px;display:block;margin-bottom:8px}
+.role-card h3{margin:0 0 6px;font-size:17px}
+.role-card p{margin:0;color:#9eb2bf;font-size:12px;line-height:1.4}
+@media(max-width:420px){
+  .role-grid{grid-template-columns:1fr}
+  .nav button{font-size:9px!important;line-height:1.1!important}
+}
+
+/* v8.4 polish */
+.category-row{
+  display:flex!important;
+  gap:10px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:2px 30px 8px 2px!important;
+  scroll-padding-right:30px!important;
+  -webkit-overflow-scrolling:touch;
+}
+.category-chip{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  padding:9px 12px!important;
+}
+.category-row .category-chip:last-child{margin-right:18px!important}
+.quick-action span,.role-card h3,.role-card p,.product-tile h3,.product-meta{
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+.customer-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.customer-choice{background:#102838;border:1px solid #21485e;border-radius:16px;padding:14px;text-align:left;color:#fff}
+.customer-choice .choice-icon{font-size:30px;display:block;margin-bottom:6px}
+.customer-choice h3{margin:0 0 5px;font-size:15px}
+.customer-choice p{margin:0 0 10px;color:#9eb2bf;font-size:12px;line-height:1.4}
+.tech-service-img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:420px){
+  .customer-choice-grid{grid-template-columns:1fr}
+}
+
+
+.service-hero{background:linear-gradient(135deg,#0d2637,#123c50);border:1px solid #24536b;border-radius:20px;padding:16px;margin:12px 0}
+.service-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.service-step{background:#102838;border:1px solid #21485e;border-radius:14px;padding:10px;text-align:center;font-size:11px;color:#a9c0ce}
+.service-step b{display:block;font-size:20px;margin-bottom:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .full{grid-column:1/-1}
+.form-field{display:flex;flex-direction:column;gap:5px}
+.form-field label{font-size:12px;color:#9fb3c0}
+.form-field input,.form-field select,.form-field textarea{width:100%;box-sizing:border-box;background:#091a27;border:1px solid #285168;color:#fff;border-radius:12px;padding:10px}
+.provider-card{background:#0f2230;border:1px solid #21465d;border-radius:18px;padding:14px;margin:10px 0}
+.provider-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.provider-name{font-weight:800}.provider-meta{font-size:12px;color:#9eb2bf;line-height:1.45}
+.provider-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.provider-badge{font-size:10px;padding:4px 7px;border-radius:999px;background:#12394b;color:#a9edff}
+.provider-select{width:100%;margin-top:10px}
+.private-note{background:#112b22;border:1px solid #24593f;border-radius:14px;padding:11px;font-size:12px;color:#b9e4cb}
+.dispatch-box{background:#2a2414;border:1px solid #67572b;border-radius:14px;padding:11px;font-size:12px;color:#f2e2a8}
+.booking-summary{background:#0e2230;border:1px solid #24495e;border-radius:16px;padding:14px;margin:12px 0}
+.success-box{background:#102f22;border:1px solid #286247;border-radius:16px;padding:14px}
+@media(max-width:560px){.service-steps{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+
+
+/* v8.11 polish */
+.category-row{
+  display:flex!important;
+  gap:10px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:4px 42px 10px 4px!important;
+  -webkit-overflow-scrolling:touch;
+  scroll-padding-right:42px!important;
+}
+.category-chip{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  word-break:keep-all!important;
+  padding:10px 14px!important;
+  min-width:max-content!important;
+}
+.category-row .category-chip:last-child{margin-right:28px!important}
+
+.tech-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tech-admin-card{background:#0f2230;border:1px solid #21465d;border-radius:18px;padding:14px;color:#fff;text-align:left}
+.tech-admin-card .icon{font-size:30px;display:block;margin-bottom:8px}
+.tech-admin-card h3{margin:0 0 6px;font-size:16px}
+.tech-admin-card p{margin:0;color:#9eb2bf;font-size:12px;line-height:1.4}
+
+.biz-form{background:#0c1e2b;border:1px solid #21465d;border-radius:18px;padding:14px;margin-top:12px}
+.biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.biz-grid .full{grid-column:1/-1}
+.biz-field{display:flex;flex-direction:column;gap:5px}
+.biz-field label{font-size:12px;color:#9fb3c0}
+.biz-field input,.biz-field textarea,.biz-field select{
+  width:100%;box-sizing:border-box;background:#071722;color:#fff;border:1px solid #2b5368;border-radius:10px;padding:10px
+}
+.line-items{margin-top:12px}
+.line-row{display:grid;grid-template-columns:1.4fr .7fr .7fr .8fr 34px;gap:7px;align-items:end;margin-bottom:8px}
+.line-row input{width:100%;box-sizing:border-box;background:#071722;color:#fff;border:1px solid #2b5368;border-radius:9px;padding:9px}
+.line-row button{min-height:40px}
+.total-box{margin-top:12px;background:#102735;border:1px solid #27536a;border-radius:14px;padding:12px}
+.total-line{display:flex;justify-content:space-between;margin:5px 0}
+.total-line.grand{font-weight:800;font-size:18px}
+.doc-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.doc-logo{width:54px;height:54px;object-fit:cover;border-radius:14px}
+.saved-list{margin-top:12px}
+.saved-card{background:#0f2230;border:1px solid #21465d;border-radius:14px;padding:12px;margin-bottom:8px}
+.saved-card b{display:block;margin-bottom:4px}
+@media(max-width:620px){
+  .tech-admin-grid{grid-template-columns:1fr}
+  .biz-grid{grid-template-columns:1fr}
+  .biz-grid .full{grid-column:auto}
+  .line-row{grid-template-columns:1fr 1fr}
+  .line-row .desc{grid-column:1/-1}
+  .line-row .remove{grid-column:2}
+}
+
+
+/* v8.12 Discounts + Reviews */
+.discount-bar{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.discount-btn{min-width:58px;padding:9px 11px;border-radius:10px}
+.discount-btn.active{outline:2px solid #20c7ff;background:#123b52}
+.review-stars{display:flex;gap:8px;font-size:36px;margin:12px 0}
+.review-star{cursor:pointer;background:transparent;border:0;padding:0;line-height:1;color:#5f7380}
+.review-star.on{color:#ffc107}
+.review-summary{background:#102735;border:1px solid #27536a;border-radius:14px;padding:12px;margin-top:12px}
+.review-card{background:#0f2230;border:1px solid #21465d;border-radius:14px;padding:12px;margin-top:8px}
+.review-card .stars{color:#ffc107;letter-spacing:2px}
+
+
+.category-row{display:flex!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 70px 12px 4px!important;-webkit-overflow-scrolling:touch!important}
+.category-chip{flex:0 0 auto!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;word-break:keep-all!important;min-width:max-content!important;padding:10px 15px!important;border-radius:999px!important}
+.category-row .category-chip:last-child{margin-right:50px!important}
+.policy-card{background:#0f2230;border:1px solid #21465d;border-radius:16px;padding:13px;margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.policy-icon{font-size:28px}.policy-card h3{margin:0 0 4px;font-size:15px}.policy-card p{margin:0;color:#9eb2bf;font-size:12px;line-height:1.45}
+.policy-link{display:inline-block;margin-top:8px;color:#2bc8ff;font-weight:700;text-decoration:none}
+.small-clause{font-size:10.5px;color:#8ea5b4;line-height:1.45;margin-top:10px}
+.tools-list{display:grid;gap:10px;margin-top:12px}
+.tool-resource{background:#0f2230;border:1px solid #21465d;border-radius:16px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff}
+.tool-resource .left{display:flex;align-items:center;gap:10px;text-align:left}.tool-resource .ico{font-size:26px}
+.tool-resource h3{margin:0 0 3px;font-size:14px}.tool-resource p{margin:0;color:#9eb2bf;font-size:11px}
+
+/* v8.14 slider category menu */
+.category-row{
+  display:flex!important;
+  gap:10px!important;
+  overflow:hidden!important;
+  padding:4px 0 10px 4px!important;
+}
+.category-chip{flex:0 0 auto!important}
+.category-arrow{
+  flex:0 0 auto!important;
+  width:44px!important;height:44px!important;border-radius:999px!important;
+  display:grid!important;place-items:center!important;
+  background:#0f4fa8!important;border:1px solid #2b78d1!important;color:#fff!important;
+  font-size:22px!important;font-weight:900!important;
+}
+.slide-menu{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:rgba(2,10,18,.62);backdrop-filter:blur(4px)
+}
+.slide-menu.open{display:block}
+.slide-panel{
+  position:absolute;top:0;right:0;height:100%;width:min(92vw,390px);
+  background:#071722;border-left:1px solid #24495e;
+  box-shadow:-18px 0 45px rgba(0,0,0,.45);
+  padding:18px;overflow:auto;animation:slideIn .22s ease-out
+}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.slide-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.slide-head h2{margin:0;font-size:20px}
+.slide-close{width:38px;height:38px;border-radius:10px}
+.slide-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#0f2230;border:1px solid #21465d;color:#fff;border-radius:14px;
+  padding:14px;margin:8px 0;text-align:left
+}
+.slide-item .left{display:flex;align-items:center;gap:10px}
+.slide-item .ico{font-size:22px}
+.slide-sub{display:none}
+.slide-sub.open{display:block}
+.back-link{margin-bottom:8px}
+
+
+.service-benefit{background:#172514;border:1px solid #6c7d20;border-radius:16px;padding:14px;margin:14px 0}
+.service-benefit strong{color:#ffd43b;font-size:22px}
+.request-success{background:#102735;border:1px solid #27536a;border-radius:16px;padding:18px;text-align:center;margin-top:12px}
+.main-logo-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.main-logo-action{padding:9px 4px;border-radius:12px;font-size:11px}
+
+/* v8.16 secure lead sharing */
+.lead-gate{background:#0c1d2a;border:1px solid #244c62;border-radius:20px;padding:16px;margin:14px 0}
+.lead-price{font-size:34px;font-weight:900;color:#ffd43b;margin:8px 0}
+.lead-mask{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lead-mask .card{margin:0}
+.lead-code{font-size:26px;letter-spacing:5px;font-weight:900;text-align:center;padding:14px;background:#071722;border:1px solid #285168;border-radius:14px}
+.share-link-box{word-break:break-all;background:#071722;border:1px solid #285168;border-radius:12px;padding:10px;font-size:12px}
+.unlock-form{display:grid;gap:10px}
+.private-data{background:#102735;border:1px solid #27536a;border-radius:16px;padding:14px;margin-top:12px}
+@media(max-width:520px){.lead-mask{grid-template-columns:1fr}}
+
+
+/* v8.18 in-app lead marketplace */
+.lead-market-grid{display:grid;gap:12px;margin-top:14px}
+.market-lead{background:#0f2230;border:1px solid #21465d;border-radius:18px;padding:14px}
+.market-lead-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.market-badge{font-size:11px;border:1px solid #315b70;border-radius:999px;padding:5px 9px;color:#b9d3df;white-space:nowrap}
+.market-price{font-size:24px;font-weight:900;color:#ffd43b;margin:8px 0}
+.locked-field{filter:blur(4px);user-select:none}
+.unlocked-lead{background:#102735;border:1px solid #2d657f;border-radius:14px;padding:12px;margin-top:10px}
+.market-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+
+/* v8.23 technician access + 24h fallback */
+.tech-gate{background:#0d2030;border:1px solid #27566f;border-radius:18px;padding:15px;margin:12px 0}
+.tech-gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tech-gate-grid .full{grid-column:1/-1}
+.tech-gate input,.tech-gate select{width:100%;box-sizing:border-box;background:#071722;color:#fff;border:1px solid #2b5368;border-radius:10px;padding:10px}
+.tech-verified{background:#102e23;border:1px solid #2b6d4e;border-radius:14px;padding:12px;margin:10px 0}
+.fallback-card{background:#192316;border:1px solid #60792a;border-radius:18px;padding:15px;margin:14px 0}
+.fallback-timer{font-weight:800;color:#ffd43b;font-size:18px;margin:8px 0}
+.fallback-btn[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:540px){.tech-gate-grid{grid-template-columns:1fr}.tech-gate-grid .full{grid-column:auto}}
+
+.market-lead.sold-out{opacity:.48;filter:grayscale(.75)}
+.market-lead.sold-out .action{pointer-events:none}
+.lead-purchase-count{font-size:12px;font-weight:800;margin-top:5px}
+
+/* v8.26 HVAC Health Passport */
+.passport-card{background:#0d2130;border:1px solid #2b5870;border-radius:20px;padding:16px;margin:14px 0}
+.health-score{display:flex;align-items:center;gap:14px;background:#102a36;border-radius:18px;padding:14px;margin:12px 0}
+.health-number{display:flex;align-items:center;justify-content:center;min-width:78px;height:78px;border-radius:50%;border:6px solid #ffd43b;font-size:25px;font-weight:900}
+.health-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #244455;padding:9px 0}
+.passport-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.passport-grid .full{grid-column:1/-1}
+.passport-grid input,.passport-grid select,.passport-grid textarea{width:100%;box-sizing:border-box}
+.history-item{background:#0a1923;border:1px solid #24485c;border-radius:14px;padding:12px;margin:8px 0}
+@media(max-width:560px){.passport-grid{grid-template-columns:1fr}.passport-grid .full{grid-column:auto}}
+
+/* v8.27 Private Passport + Market Estimate + Visual AI */
+.vault-lock{background:#0d1f2d;border:1px solid #28536a;border-radius:18px;padding:16px;margin:14px 0}
+.vault-lock input,.vault-lock select{width:100%;box-sizing:border-box;background:#071722;color:#fff;border:1px solid #2b5368;border-radius:10px;padding:10px}
+.vault-badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#123b32;color:#bdebd7;font-size:11px;font-weight:800}
+.market-est-card{background:#0f2230;border:1px solid #21465d;border-radius:18px;padding:15px;margin:12px 0}
+.market-range{font-size:28px;font-weight:900;color:#ffd43b;margin:8px 0}
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.market-grid .full{grid-column:1/-1}
+.market-grid input,.market-grid select{width:100%;box-sizing:border-box;background:#071722;color:#fff;border:1px solid #2b5368;border-radius:10px;padding:10px}
+.compare-list{display:grid;gap:9px;margin-top:12px}
+.compare-row{display:flex;justify-content:space-between;gap:10px;background:#0a1923;border:1px solid #24485c;border-radius:12px;padding:11px}
+.ai-visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ai-visual-card{background:#0f2230;border:1px solid #21465d;border-radius:16px;padding:12px;text-align:left;color:#fff}
+.ai-visual-card img{width:100%;height:150px;object-fit:contain;background:#071722;border-radius:12px;margin-bottom:9px}
+.ai-visual-card h3{margin:0 0 5px;font-size:15px}
+.ai-visual-card p{margin:0;color:#9eb2bf;font-size:11px;line-height:1.4}
+.ai-detail-img{width:100%;max-height:290px;object-fit:contain;background:#071722;border-radius:16px}
+.ai-facts{display:grid;gap:8px;margin-top:12px}
+.ai-fact{background:#0a1923;border:1px solid #24485c;border-radius:12px;padding:11px}
+@media(max-width:600px){
+  .market-grid{grid-template-columns:1fr}.market-grid .full{grid-column:auto}
+  .ai-visual-grid{grid-template-columns:1fr}
+}
+
+
+/* v8.28 referral client */
+.referral-card{background:#0d2130;border:1px solid #2b5870;border-radius:18px;padding:15px;margin:14px 0}
+.referral-code{font-size:25px;letter-spacing:3px;font-weight:900;text-align:center;background:#071722;border:1px solid #2f637c;border-radius:14px;padding:14px;margin:10px 0;color:#ffd43b}
+.referral-success{background:#102e23;border:1px solid #2b6d4e;border-radius:14px;padding:12px;margin-top:10px}
+.referral-total{font-size:28px;font-weight:900;color:#ffd43b}
+
+/* v8.30 Service Office + Electronic Signatures */
+.office-card{background:#0b1c2a;border:1px solid #234b63;border-radius:18px;padding:15px;margin:14px 0}
+.office-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.office-grid .full{grid-column:1/-1}
+.office-card input,.office-card textarea,.office-card select{width:100%;background:#071722;color:#fff;border:1px solid #28546c;border-radius:12px;padding:11px;margin-top:5px}
+.office-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.office-tabs button{font-size:12px}
+.doc-status{display:inline-block;padding:5px 9px;border-radius:999px;background:#17364b;color:#cbefff;font-size:11px;font-weight:800}
+.doc-status.signed{background:#123b29;color:#8ff0b1}.doc-status.approved{background:#463b12;color:#ffe27d}
+.saved-card{background:#0a1925;border:1px solid #1e4054;border-radius:14px;padding:12px;margin:8px 0}.saved-card span{display:block;color:#9eb4c4;font-size:12px;margin-top:4px}
+.total-line{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.total-line strong{font-size:18px;color:#75e7a2}
+.line-row{display:grid;grid-template-columns:minmax(100px,2fr) 60px 86px 86px 42px;gap:6px;margin:7px 0}.line-row input{min-width:0;padding:8px}.line-row .remove{padding:6px;background:#44212a}
+.signature-wrap{background:#fff;border-radius:14px;padding:8px;margin:10px 0}.signature-pad{width:100%;height:180px;display:block;touch-action:none;background:#fff;border-radius:10px}
+.signature-actions{display:flex;gap:8px;flex-wrap:wrap}.signature-preview{max-width:100%;background:#fff;border-radius:10px;margin-top:8px}
+.service-log-item{border-left:3px solid #20c7ff;padding:10px 12px;background:#081a27;border-radius:0 12px 12px 0;margin:8px 0}
+.approval-box{background:#102e23;border:1px solid #2b6d4e;border-radius:14px;padding:12px;margin:10px 0}.danger-note{background:#3b1f22;border:1px solid #81424b;border-radius:12px;padding:10px;color:#ffc3c8;font-size:12px}
+@media(max-width:640px){.office-grid{grid-template-columns:1fr}.office-grid .full{grid-column:auto}.line-row{grid-template-columns:1fr 54px 78px}.line-row .amt{grid-column:1/3}.line-row .remove{grid-column:3}.office-tabs{grid-template-columns:1fr}}
+</style></head><body><div class="app"><header class="top"><div><img class="brand-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI"><small style="color:#6f8b9c">v8.30 Service Office + eSignature</small></div><span class="cart-pill" onclick="go('store')">🛒 Store</span><select id="lang" onchange="setLang(this.value)"><option value="en">EN</option><option value="es">ES</option></select></header>
+<main id="home">
+<section class="hero-commerce">
+  <div><span class="badge">HVAC DOCTOR AI</span>
+  <h1 data-en="Diagnose. Shop. Get Help." data-es="Diagnostica. Compra. Obtén ayuda.">Diagnose. Shop. Get Help.</h1>
+  <p data-en="A smarter HVAC experience for homeowners and technicians." data-es="Una experiencia HVAC más inteligente para clientes y técnicos.">A smarter HVAC experience for homeowners and technicians.</p>
+  <button class="primary" onclick="go('scan')" data-en="Start Diagnosis" data-es="Iniciar diagnóstico">Start Diagnosis</button></div>
+  <div class="hero-logo"><img src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI"></div>
+</section>
+
+<div class="commerce-search"><input id="homeSearch" placeholder="Search HVAC parts..." aria-label="Search HVAC parts"><button onclick="go('store')">🔎</button></div>
+
+<div class="quick-actions">
+<button type="button" class="quick-action" onclick="go('customer')" aria-label="Open Customer options"><b>👤</b><span data-en="Customer" data-es="Cliente">Customer</span></button>
+<button class="quick-action" onclick="go('technician')"><b>👨‍🔧</b><span data-en="Technician" data-es="Técnico">Technician</span></button>
+<button class="quick-action" onclick="go('store')"><b>🛒</b><span data-en="Shop" data-es="Tienda">Shop</span></button>
+<button class="quick-action" onclick="go('settings')"><b>⚙️</b><span data-en="Account" data-es="Cuenta">Account</span></button>
+</div>
+
+<div class="section-head"><h2 data-en="Shop by category" data-es="Comprar por categoría">Shop by category</h2><button onclick="go('store')" data-en="View all" data-es="Ver todo">View all</button></div>
+<div class="category-row">
+<button class="category-chip" onclick="go('store')">Capacitors</button><button class="category-chip" onclick="go('store')">Contactors</button><button class="category-chip" onclick="go('store')">Motors</button><button class="category-chip" onclick="go('store')">Thermostats</button><button class="category-chip" onclick="go('store')">Filters</button>
+<button class="category-arrow" onclick="openCategoryMenu()" aria-label="More categories">›</button>
+</div>
+
+<div class="section-head"><h2 data-en="Featured HVAC parts" data-es="Piezas HVAC destacadas">Featured HVAC parts</h2><button onclick="go('store')" data-en="Shop all" data-es="Ver tienda">Shop all</button></div>
+<div class="product-grid">
+<div class="product-tile"><div class="product-media"><div class="fallback">🛒</div></div><span class="badge">LIVE STORE</span><h3 data-en="MarketFlow25 HVAC Store" data-es="Tienda HVAC MarketFlow25">MarketFlow25 HVAC Store</h3><div class="product-meta" data-en="Live products and secure Shopify checkout" data-es="Productos en vivo y checkout seguro de Shopify">Live products and secure Shopify checkout</div><div class="product-price">Shopify</div><div class="product-actions"><button class="primary" onclick="go('store')" data-en="Shop" data-es="Comprar">Shop</button></div></div>
+<div class="product-tile"><div class="product-media"><img src="technician-service-icon.svg" alt="HVAC Doctor AI service van" style="width:72px;height:72px;object-fit:contain;border-radius:14px"></div><span class="badge">PRO</span><h3 data-en="Technician Services" data-es="Servicios técnicos">Technician Services</h3><div class="product-meta" data-en="Request professional HVAC help" data-es="Solicita ayuda profesional HVAC">Request professional HVAC help</div><div class="product-price" data-en="On demand" data-es="A solicitud">On demand</div><div class="product-actions"><button onclick="go('techs')" data-en="Explore" data-es="Explorar">Explore</button></div></div>
+</div>
+
+<div class="section-head"><h2 data-en="Need help now?" data-es="¿Necesitas ayuda ahora?">Need help now?</h2></div>
+<div class="commerce-note" data-en="Start with AI diagnosis, buy a compatible part, or request a technician if you prefer professional service." data-es="Empieza con diagnóstico IA, compra una pieza compatible o solicita un técnico si prefieres servicio profesional.">Start with AI diagnosis, buy a compatible part, or request a technician if you prefer professional service.</div>
+
+<div class="policy-card">
+  <div class="policy-icon">📦</div>
+  <div>
+    <h3>Returns Policy</h3>
+    <p>All product returns must be processed directly through our Shopify store, MarketFlow25. Return approval, eligibility, shipping and refunds are handled under the store policy.</p>
+    <a class="policy-link" href="https://marketflowx.net" target="_blank" rel="noopener">Go to MarketFlow25 Store →</a>
+  </div>
+</div>
+</main>
+
+<main id="customer" class="hidden">
+  <h2>👤 <span data-en="Customer" data-es="Cliente">Customer</span></h2>
+  <div class="hero">
+    <h3 data-en="How would you like to get help?" data-es="¿Cómo quieres recibir ayuda?">How would you like to get help?</h3>
+    <p class="muted" data-en="Choose guided diagnosis or talk with the AI assistant. You can also shop parts or request a technician." data-es="Elige diagnóstico guiado o habla con el asistente de IA. También puedes comprar piezas o solicitar un técnico.">Choose guided diagnosis or talk with the AI assistant. You can also shop parts or request a technician.</p>
+
+    <div class="customer-choice-grid">
+      <button class="customer-choice" onclick="go('scan')">
+        <span class="choice-icon">🧠</span>
+        <h3 data-en="Guided Diagnosis" data-es="Diagnóstico guiado">Guided Diagnosis</h3>
+        <p data-en="Scan the equipment and follow a structured diagnostic flow." data-es="Escanea el equipo y sigue un flujo de diagnóstico estructurado.">Scan the equipment and follow a structured diagnostic flow.</p>
+        <span class="badge" data-en="Start diagnosis" data-es="Iniciar diagnóstico">Start diagnosis</span>
+      </button>
+
+      <button class="customer-choice" onclick="go('ai')">
+        <span class="choice-icon">🤖</span>
+        <h3 data-en="AI Assistant" data-es="Asistente IA">AI Assistant</h3>
+        <p data-en="Describe the problem in your own words and get conversational guidance." data-es="Describe el problema con tus propias palabras y recibe orientación conversacional.">Describe the problem in your own words and get conversational guidance.</p>
+        <span class="badge" data-en="Ask AI" data-es="Preguntar a IA">Ask AI</span>
+      </button>
+    </div>
+
+    <button class="action" onclick="go('store')" data-en="Shop HVAC Parts" data-es="Comprar piezas HVAC">🛒 Shop HVAC Parts</button>
+    <button class="gold action" onclick="go('techs')" data-en="Request a Technician" data-es="Solicitar un técnico">👨‍🔧 Request a Technician</button>
+  </div>
+<button class="primary action" onclick="go('serviceRequest')" data-en="Request Service — 20% App Benefit" data-es="Solicitar servicio — 20% de descuento en servicios">🛠️ Request Service — 20% App Benefit</button>
+<div class="passport-card">
+  <h3>🩺 My HVAC Health Passport</h3>
+  <p class="muted">Keep your HVAC equipment information, health checks, diagnosis history, repairs and maintenance in one place.</p>
+  <button class="primary action" onclick="go('healthPassport');renderHealthPassport()">Open My System</button>
+</div>
+
+<div class="passport-card">
+  <h3>💰 Competitive Market Estimate</h3>
+  <p class="muted">Get an informational market-range estimate before requesting service, then compare real nearby HVAC companies inside HVAC Doctor AI.</p>
+  <button class="primary action" onclick="go('marketEstimate');renderMarketEstimate()">Create Market Estimate</button>
+</div>
+<div class="passport-card">
+  <h3>🤖 Visual HVAC AI</h3>
+  <p class="muted">Learn how HVAC parts, components and complete systems work with simple explanations and realistic technical drawings.</p>
+  <button class="primary action" onclick="go('visualAI')">Explore HVAC Products & Systems</button>
+</div>
+
+<div class="referral-card">
+  <h3>🎁 Refer a Client</h3>
+  <p class="muted">Refer a new HVAC Doctor AI customer and create a referral code for an extra 10% discount on eligible services. The customer shows the code to the technician, and the technician verifies it inside the app.</p>
+  <button class="primary action" onclick="go('referClient')">Create Referral Code</button>
+</div>
+</main>
+
+<main id="technician" class="hidden">
+  <h2>👨‍🔧 <span data-en="HVAC Technician" data-es="Técnico HVAC">HVAC Technician</span></h2>
+
+  <div class="hero">
+    <h3 data-en="Professional workflow" data-es="Flujo profesional">Professional workflow</h3>
+    <p class="muted" data-en="Technician access is separate from Customer mode. Register this device as a technician/company before viewing Available Leads." data-es="El acceso de técnicos está separado del modo Cliente. Registra este dispositivo como técnico/compañía antes de ver Leads disponibles.">Technician access is separate from Customer mode. Register this device as a technician/company before viewing Available Leads.</p>
+  </div>
+
+  <div id="technicianGate" class="tech-gate">
+    <h3>🔐 Technician / Company Access</h3>
+    <p class="muted">Available Leads are intended only for HVAC technicians and service companies. Customer mode does not display the lead marketplace.</p>
+    <div class="tech-gate-grid">
+      <div><label>Company / Technician Name</label><input id="techCompany"></div>
+      <div><label>Business Email</label><input id="techEmail" type="email"></div>
+      <div><label>Phone</label><input id="techPhone" type="tel"></div>
+      <div><label>License / Registration #</label><input id="techLicense" placeholder="If applicable"></div>
+      <div class="full"><label><input id="techConfirm" type="checkbox" style="width:auto"> I confirm I am an HVAC technician or authorized service company representative.</label></div>
+    </div>
+    <button class="primary action" onclick="activateTechnicianAccess()">Activate Technician Access</button>
+    <div id="techAccessStatus" class="muted"></div>
+  </div>
+
+  
+  <div id="technicianVerified" class="tech-verified" style="display:none">
+    <b>✅ Technician / Company Access Active</b>
+    <div id="techVerifiedName" class="muted"></div>
+    <button style="margin-top:8px" onclick="clearTechnicianAccess()">Change Technician / Company Information</button>
+  </div>
+
+  <section id="technicianLeadActions" style="display:none;background:#0b1c28;border:2px solid #ffd43b;border-radius:20px;padding:16px;margin:16px 0">
+    <div style="font-size:12px;font-weight:900;letter-spacing:.7px">ONLY FOR HVAC COMPANIES OR TECHNICIANS</div>
+    <h2 style="margin:8px 0">📍 Available Leads</h2>
+    <div style="display:flex;align-items:center;gap:12px;margin:10px 0">
+      <span id="availableLeadCountBadge" style="display:inline-flex;min-width:48px;height:48px;align-items:center;justify-content:center;background:#ffd43b;color:#071722;border-radius:50%;font-size:22px;font-weight:900">—</span>
+      <div><b>Leads available now</b><div class="muted">Each lead can be purchased by a maximum of 3 companies/technicians.</div></div>
+    </div>
+    <button class="primary action" onclick="openTechnicianLeads()">View Available Leads</button>
+    <p class="muted">Customer contact information remains locked until the $29.99 lead purchase is verified.</p>
+  </section>
+
+<button class="action" onclick="go('techs')">🧰 <span data-en="Technician Services" data-es="Servicios técnicos">Technician Services</span></button>
+  <button class="action" onclick="go('scan')" data-en="Start Technician Diagnosis" data-es="Iniciar diagnóstico técnico">Start Technician Diagnosis</button>
+  <button class="primary action" onclick="go('serviceOffice');renderServiceOffice()">🗂️ Service Office — Customers, Estimates, Invoices & Signatures</button>
+  <button class="action" onclick="go('store')" data-en="Shop HVAC Parts" data-es="Comprar piezas HVAC">Shop HVAC Parts</button>
+
+<div class="referral-card">
+  <h3>🎁 Verify Client Referral Code</h3>
+  <p class="muted">Only use this for a customer who shows you a referral code generated by HVAC Doctor AI.</p>
+  <input id="techReferralCode" placeholder="Example: HVAC-AB12CD34" style="width:100%;box-sizing:border-box">
+  <button class="primary action" onclick="verifyTechnicianReferral()">Verify & Apply 10% Referral Discount</button>
+  <div id="techReferralStatus" class="muted"></div>
+  <div id="techReferralResult" class="referral-success" style="display:none">
+    <b>✅ Referral Code Verified</b>
+    <div class="referral-total">30% Eligible Service Benefit</div>
+    <p>20% HVAC Doctor AI app benefit + 10% verified referral discount. Parts are excluded.</p>
+  </div>
+</div>
+</main>
+
+<main id="scan" class="hidden"><button onclick="go('home')">←</button><h2 data-en="Scan your equipment" data-es="Escanea tu equipo">Scan your equipment</h2><div class="scan"><div>📷<br><p data-en="Activate your camera" data-es="Activa tu cámara">Activate your camera</p><button class="primary" onclick="document.getElementById('photo').click()" data-en="Take Photo" data-es="Tomar foto">Take Photo</button><input id="photo" type="file" accept="image/*" capture="environment" hidden></div><div class="overlay"></div></div><button class="primary action" onclick="diagnose()" data-en="Analyze Equipment →" data-es="Analizar equipo →">Analyze Equipment →</button></main>
+<main id="diagnosis" class="hidden"><h2 data-en="AI Diagnosis" data-es="Diagnóstico IA">AI Diagnosis</h2><div class="result"><small>PRELIMINARY / PRELIMINAR</small><h2 data-en="Condenser Capacitor" data-es="Capacitor del condensador">Condenser Capacitor</h2><div class="prob"><i></i></div><p><b>82%</b></p><p class="muted" data-en="Confirm with the appropriate test before replacing a part." data-es="Confirma con la prueba correspondiente antes de reemplazar una pieza.">Confirm with the appropriate test before replacing a part.</p></div><h3 data-en="How do you want to solve it?" data-es="¿Cómo quieres resolverlo?">How do you want to solve it?</h3><button class="action" onclick="go('steps')">🛠️ <span data-en="I'll do it myself" data-es="Lo haré yo mismo">I'll do it myself</span></button><button class="primary action" onclick="go('store')">🛒 <span data-en="Get compatible part — MarketFlow25" data-es="Conseguir pieza compatible — MarketFlow25">Get compatible part — MarketFlow25</span></button><button class="action" onclick="go('customer')">👤 <span data-en="Customer options" data-es="Opciones para cliente">Customer options</span></button><button class="gold action" onclick="go('techs')">👨‍🔧 <span data-en="Find a technician" data-es="Buscar un técnico">Find a technician</span></button></main>
+<main id="store" class="hidden"><h2>🛒 MarketFlow25</h2><p class="muted" data-en="Live products from our Shopify store. Select an available item to start a secure checkout." data-es="Productos en vivo de nuestra tienda Shopify. Selecciona un artículo disponible para iniciar un checkout seguro.">Live products from our Shopify store. Select an available item to start a secure checkout.</p><div id="storeStatus" class="store-status" data-en="Loading MarketFlow25 products…" data-es="Cargando productos de MarketFlow25…">Loading MarketFlow25 products…</div><div id="productList" class="shopgrid"></div><button class="primary action" onclick="loadProducts(true)" data-en="↻ Refresh products" data-es="↻ Actualizar productos">↻ Refresh products</button><div class="card"><b>🚚</b> <span data-en="Shipping, delivery and pickup choices are confirmed during Shopify checkout when configured for the customer's location." data-es="Las opciones de envío, entrega y recogida se confirman durante el checkout de Shopify cuando estén configuradas para la ubicación del cliente.">Shipping, delivery and pickup choices are confirmed during Shopify checkout when configured for the customer's location.</span></div>
+<div class="policy-card">
+  <div class="policy-icon">📦</div>
+  <div>
+    <h3>Returns through MarketFlow25</h3>
+    <p>All returns and refund requests must be submitted directly through the MarketFlow25 Shopify store.</p>
+    <a class="policy-link" href="https://marketflowx.net" target="_blank" rel="noopener">Return / Store Information →</a>
+  </div>
+</div>
+</main>
+<main id="techs" class="hidden">
+<h2><img src="technician-service-icon.svg" alt="HVAC Doctor AI service van" style="width:38px;height:38px;object-fit:contain;vertical-align:middle;margin-right:7px"> <span data-en="Technician Services" data-es="Servicios técnicos">Technician Services</span></h2>
+
+<div class="service-hero">
+  <h3 data-en="Professional HVAC help inside the app" data-es="Ayuda HVAC profesional dentro de la aplicación">Professional HVAC help inside the app</h3>
+  <p class="muted" data-en="Choose what you need. Every option below is connected to a working in-app flow." data-es="Elige lo que necesitas. Cada opción de abajo está conectada a un flujo funcional dentro de la app.">Choose what you need. Every option below is connected to a working in-app flow.</p>
+</div>
+
+<div class="grid">
+  <button class="card btn secondary" onclick="go('serviceRequest')">
+    <h3>📍 <span data-en="Find Nearby Service" data-es="Buscar servicio cercano">Find Nearby Service</span></h3>
+    <p data-en="Use your location or type a city/state/country." data-es="Usa tu ubicación o escribe ciudad/estado/país.">Use your location or type a city/state/country.</p>
+  </button>
+
+  <button class="card btn secondary" onclick="go('requestTech');setServicePreset('AC Diagnostic & Repair')">
+    <h3>🧰 <span data-en="Request Diagnosis" data-es="Solicitar diagnóstico">Request Diagnosis</span></h3>
+    <p data-en="Create a service request for a professional diagnostic visit." data-es="Crea una solicitud de servicio para una visita de diagnóstico profesional.">Create a service request for a professional diagnostic visit.</p>
+  </button>
+
+  <button class="card btn secondary" onclick="go('requestTech');setServicePreset('Maintenance')">
+    <h3>🧼 <span data-en="Maintenance" data-es="Mantenimiento">Maintenance</span></h3>
+    <p data-en="Schedule preventive HVAC maintenance." data-es="Programa mantenimiento preventivo HVAC.">Schedule preventive HVAC maintenance.</p>
+  </button>
+
+  <button class="card btn secondary" onclick="go('requestTech');setServicePreset('Installation Estimate')">
+    <h3>📋 <span data-en="Installation Estimate" data-es="Estimado de instalación">Installation Estimate</span></h3>
+    <p data-en="Request an estimate for replacement or installation." data-es="Solicita un estimado para reemplazo o instalación.">Request an estimate for replacement or installation.</p>
+  </button>
+</div>
+
+<button class="primary action" onclick="go('serviceRequest')" data-en="Start Technician Request" data-es="Iniciar solicitud de técnico">Start Technician Request</button>
+
+<div class="tech-admin-grid">
+  
+
+  
+</div>
+
+<div class="tech-admin-grid">
+  
+  <button class="tech-admin-card" onclick="go('appReview')">
+    <span class="icon">⭐</span>
+    <h3 data-en="App Review" data-es="Opinión del App">App Review</h3>
+    <p data-en="Customers can rate HVAC Doctor AI and leave feedback." data-es="Los clientes pueden calificar HVAC Doctor AI y dejar su opinión.">Customers can rate HVAC Doctor AI and leave feedback.</p>
+  </button>
+</div>
+
+<button class="tech-admin-card" style="width:100%;margin-top:12px" onclick="go('returnsPolicy')">
+  <span class="icon">📦</span><h3>Returns Policy</h3><p>All product returns must be processed through MarketFlow25 / Shopify.</p>
+</button>
+
+<button class="tech-admin-card" style="width:100%;margin-top:12px" onclick="go('leadMarketplace');loadLeadMarketplace()">
+  <span class="icon">📍</span>
+  <h3>Available Leads</h3>
+  <p>View HVAC service opportunities and unlock customer details for $29.99 per lead.</p>
+</button>
+</main>
+<main id="steps" class="hidden"><h2 data-en="Guided Repair" data-es="Reparación guiada">Guided Repair</h2><div class="card"><ol><li data-en="Safety first: disconnect power before electrical work." data-es="Seguridad primero: desconecta la alimentación antes de trabajos eléctricos.">Safety first: disconnect power before electrical work.</li><li data-en="Confirm the component and specifications." data-es="Confirma el componente y sus especificaciones.">Confirm the component and specifications.</li><li data-en="Test before replacing." data-es="Prueba antes de reemplazar.">Test before replacing.</li><li data-en="If unsure, request a qualified technician." data-es="Si no estás seguro, solicita un técnico calificado.">If unsure, request a qualified technician.</li></ol></div></main>
+<main id="ai" class="hidden">
+<h2>🤖 <span data-en="HVAC Doctor AI Diagnostic Assistant" data-es="Asistente de diagnóstico HVAC Doctor AI">HVAC Doctor AI Diagnostic Assistant</span></h2>
+<div class="hero">
+<p class="muted" data-en="Describe the exact symptom. The assistant will ask focused follow-up questions and narrow the problem instead of giving a generic answer." data-es="Describe el síntoma exacto. El asistente hará preguntas específicas para reducir las posibles causas en lugar de dar una respuesta genérica.">Describe the exact symptom. The assistant will ask focused follow-up questions and narrow the problem instead of giving a generic answer.</p>
+
+<div id="aiChat" style="min-height:210px;max-height:360px;overflow:auto;background:#091a27;border:1px solid #21465d;border-radius:16px;padding:12px;margin:12px 0">
+  <div class="card"><b>HVAC Doctor AI</b><p>Tell me exactly what is happening. Example: “The indoor fan runs, but the outdoor unit does not start.”</p></div>
+</div>
+
+<div style="display:flex;gap:8px">
+  <input id="aiQuestion" style="flex:1;min-width:0" placeholder="Describe the exact symptom...">
+  <button class="primary" onclick="askPrecisionAI()">Ask</button>
+</div>
+
+<div style="display:flex;gap:7px;overflow-x:auto;margin-top:10px">
+  <button onclick="precisionQuick('The system runs but does not cool')">Not cooling</button>
+  <button onclick="precisionQuick('The indoor fan runs but outdoor unit does not start')">Outdoor unit off</button>
+  <button onclick="precisionQuick('Airflow is weak from all vents')">Weak airflow</button>
+  <button onclick="precisionQuick('There is ice on the refrigerant line or coil')">Ice</button>
+  <button onclick="precisionQuick('Water is leaking around the indoor unit')">Water leak</button>
+</div>
+
+<p class="muted" style="font-size:11px;margin-top:10px">Safety: Customer mode will not instruct you to open electrical panels, touch capacitors/wiring, bypass controls, or handle refrigerant.</p>
+</div>
+</main>
+<main id="requestTech" class="hidden">
+<h2>📍 Request a Technician</h2>
+<div class="hero">
+<p class="muted">Tell us what you need. Your location is used only to find nearby HVAC providers.</p>
+<div class="form-grid">
+<div class="form-field full"><label>Service needed</label><select id="serviceType"><option>AC Diagnostic & Repair</option><option>No Cooling</option><option>Weak Airflow</option><option>Water Leak</option><option>Ice / Freezing</option><option>Maintenance</option><option>Installation Estimate</option></select></div>
+<div class="form-field"><label>Your name</label><input id="svcName" autocomplete="name"></div>
+<div class="form-field"><label>Phone</label><input id="svcPhone" type="tel" autocomplete="tel"></div>
+<div class="form-field"><label>Email</label><input id="svcEmail" type="email" autocomplete="email"></div>
+<div class="form-field"><label>City</label><input id="svcCity" autocomplete="address-level2"></div>
+<div class="form-field"><label>State / Region</label><input id="svcRegion" autocomplete="address-level1"></div>
+<div class="form-field"><label>Postal / ZIP code</label><input id="svcZip" autocomplete="postal-code"></div>
+<div class="form-field"><label>Country</label><input id="svcCountry" autocomplete="country-name" placeholder="United States"></div>
+<div class="form-field full"><label>Describe the problem</label><textarea id="svcProblem" rows="3"></textarea></div>
+</div>
+<button class="primary action" onclick="findNearbyHVAC()">📍 Use My Location & Find Providers</button>
+<button class="action" onclick="findHVACByTypedLocation()">🌎 Search by City / Region / Country</button>
+<div id="geoStatus" class="muted" style="margin-top:8px"></div><div class="private-note" style="margin-top:10px">Worldwide-ready: search works by your phone location or by city, state/region, postal code and country. Availability depends on the connected provider directory for that location.</div>
+</div>
+</main>
+
+<main id="techMatch" class="hidden">
+<h2>🛠️ Nearby HVAC Matches</h2>
+<p class="muted">Company contact details are hidden from the customer. Choose a verified match and HVAC Doctor AI will handle the request.</p>
+<div id="providerResults"></div>
+<button onclick="go('serviceRequest')">← Change request</button>
+</main>
+
+<main id="techBooking" class="hidden">
+<h2>📅 Book Service</h2>
+<div id="selectedProviderSummary" class="booking-summary"></div>
+<div class="form-grid">
+<div class="form-field"><label>Preferred date</label><input id="svcDate" type="date"></div>
+<div class="form-field"><label>Preferred time</label><select id="svcTime"><option>8:00 AM - 10:00 AM</option><option>10:00 AM - 12:00 PM</option><option>12:00 PM - 2:00 PM</option><option>2:00 PM - 4:00 PM</option><option>4:00 PM - 6:00 PM</option></select></div>
+<div class="form-field full"><label>Service address</label><input id="svcAddress" autocomplete="street-address"></div>
+</div>
+<div class="private-note">The provider’s company name, phone number, and address are not shown to the customer. HVAC Doctor AI receives the full provider record for dispatch.</div>
+<button class="primary action" onclick="submitServiceRequest()">✅ Confirm Service Request</button>
+<div id="bookingStatus"></div>
+</main>
+
+<main id="servicePayment" class="hidden">
+<h2>💳 Secure Payment</h2>
+<div class="hero">
+<div id="paymentSummary" class="booking-summary"></div>
+<p class="muted">Payment is processed through HVAC Doctor AI using our Shopify checkout.</p>
+<button class="primary action" onclick="startServiceCheckout()">🔒 Continue to Secure Payment</button>
+<div id="servicePayStatus" class="muted"></div>
+</div>
+</main>
+
+<form name="hvac-service-request" data-netlify="true" hidden>
+<input name="form-name" value="hvac-service-request">
+<input name="request_id"><input name="customer_name"><input name="customer_phone"><input name="customer_email"><input name="customer_city"><input name="customer_region"><input name="customer_postal"><input name="customer_country">
+<input name="service_type"><input name="problem"><input name="service_address"><input name="preferred_date"><input name="preferred_time">
+<input name="provider_name"><input name="provider_address"><input name="provider_phone"><input name="provider_website"><input name="provider_place_id">
+</form>
+
+
+
+
+
+
+
+<main id="appReview" class="hidden">
+  <div class="doc-header">
+    <div><h2>⭐ Rate HVAC Doctor AI</h2><p class="muted">Tell us about your experience with the app.</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+  <div class="biz-form">
+    <div class="biz-field"><label>Name (optional)</label><input id="reviewName"></div>
+    <div class="review-stars" id="reviewStars" aria-label="Choose a rating from 1 to 5 stars">
+      <button class="review-star" onclick="setReviewStars(1)">★</button>
+      <button class="review-star" onclick="setReviewStars(2)">★</button>
+      <button class="review-star" onclick="setReviewStars(3)">★</button>
+      <button class="review-star" onclick="setReviewStars(4)">★</button>
+      <button class="review-star" onclick="setReviewStars(5)">★</button>
+    </div>
+    <div class="biz-field"><label>Your review</label><textarea id="reviewText" rows="5" placeholder="Tell us what you liked or what we can improve..."></textarea></div>
+    <button class="primary action" onclick="submitAppReview()">Submit Review</button>
+    <button onclick="go('techs')">Back</button>
+    <div id="reviewStatus" class="muted" style="margin-top:8px"></div>
+  </div>
+  <div class="review-summary">
+    <b>Customer Feedback</b>
+    <div id="reviewAverage" style="margin-top:6px">No reviews yet.</div>
+    <div id="reviewList"></div>
+  </div>
+</main>
+
+<main id="returnsPolicy" class="hidden">
+  <div class="doc-header">
+    <div><h2>📦 Returns Policy</h2><p class="muted">MarketFlow25 / Shopify return handling</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+  <div class="biz-form">
+    <div class="policy-card">
+      <div class="policy-icon">🔁</div>
+      <div>
+        <h3>Important Return Information</h3>
+        <p>All product returns, exchanges, refund requests, return labels, and return-status questions must be handled directly through our Shopify store, MarketFlow25. HVAC Doctor AI does not independently approve or process product returns outside the Shopify store workflow.</p>
+        <a class="policy-link" href="https://marketflowx.net" target="_blank" rel="noopener">Open MarketFlow25 Store →</a>
+      </div>
+    </div>
+    <p class="small-clause">Return eligibility, time limits, item condition requirements, shipping charges, restocking terms, exchanges and refunds are subject to the MarketFlow25 store policy in effect at the time of the request.</p>
+    <button onclick="go('home')">Back to Home</button>
+  </div>
+</main>
+
+<main id="toolsHub" class="hidden">
+  <div class="doc-header">
+    <div><h2>🛠️ Tools & Resources</h2><p class="muted">Quick HVAC resources inside the app.</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+  <div class="tools-list">
+    <button class="tool-resource" onclick="go('scan')"><span class="left"><span class="ico">🧠</span><span><h3>Diagnostic Scan</h3><p>Start guided diagnosis.</p></span></span><span>›</span></button>
+    <button class="tool-resource" onclick="go('ai')"><span class="left"><span class="ico">🤖</span><span><h3>AI Troubleshooting</h3><p>Ask the diagnostic assistant.</p></span></span><span>›</span></button>
+    <button class="tool-resource" onclick="go('store')"><span class="left"><span class="ico">🛒</span><span><h3>Parts Reference</h3><p>Open MarketFlow25 HVAC parts.</p></span></span><span>›</span></button>
+    
+    
+    <button class="tool-resource" onclick="go('returnsPolicy')"><span class="left"><span class="ico">📦</span><span><h3>Returns Policy</h3><p>Returns are handled in MarketFlow25 / Shopify.</p></span></span><span>›</span></button>
+  </div>
+</main>
+
+<main id="serviceRequest" class="hidden">
+<div class="doc-header"><div><h2>🛠️ Request Service</h2><p class="muted">Tell us what you need and we'll take care of the rest.</p></div><img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI"></div>
+<div class="biz-form">
+<div class="service-benefit"><b>⭐ Exclusive App Benefit</b><br><strong>20% OFF</strong><br><span>By using HVAC Doctor AI, you receive 20% off eligible services provided through the app. Parts are not included.</span></div>
+<div class="biz-grid">
+<div class="biz-field"><label>Full Name *</label><input id="reqName"></div>
+<div class="biz-field"><label>Phone Number *</label><input id="reqPhone" type="tel"></div>
+<div class="biz-field"><label>Email Address *</label><input id="reqEmail" type="email"></div>
+<div class="biz-field"><label>Address *</label><input id="reqAddress"></div>
+<div class="biz-field"><label>City *</label><input id="reqCity"></div>
+<div class="biz-field"><label>State / Province *</label><input id="reqState"></div>
+<div class="biz-field"><label>ZIP / Postal Code *</label><input id="reqZip"></div>
+<div class="biz-field"><label>Country *</label><input id="reqCountry" value="United States"></div>
+<div class="biz-field"><label>HVAC System Type</label><select id="reqSystem"><option>Central AC</option><option>Heat Pump</option><option>Mini Split</option><option>Furnace</option><option>Air Handler</option><option>Package Unit</option><option>Other / Not Sure</option></select></div>
+<div class="biz-field"><label>Brand</label><input id="reqBrand"></div>
+<div class="biz-field"><label>Model (if known)</label><input id="reqModel"></div>
+<div class="biz-field"><label>System Age</label><select id="reqAge"><option>Not sure</option><option>0–5 years</option><option>6–10 years</option><option>11–15 years</option><option>16+ years</option></select></div>
+<div class="biz-field full"><label>Service Needed *</label><select id="reqType"><option>No Cooling</option><option>Repair</option><option>Maintenance</option><option>Installation</option><option>Inspection</option><option>Water Leak</option><option>Airflow Problem</option><option>Thermostat Issue</option><option>System Not Starting</option><option>Other</option></select></div>
+<div class="biz-field full"><label>Describe What You Need *</label><textarea id="reqDescription" rows="5" maxlength="500"></textarea></div>
+<div class="biz-field"><label>Preferred Date</label><input id="reqDate" type="date"></div>
+<div class="biz-field"><label>Preferred Time</label><select id="reqTime"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div>
+<div class="biz-field full"><label>Additional Notes</label><textarea id="reqNotes" rows="3" maxlength="500"></textarea></div>
+</div>
+<button class="primary action" onclick="submitCustomerServiceRequest()">Submit Request</button><div id="reqStatus" class="muted"></div>
+</div></main>
+<main id="requestSubmitted" class="hidden"><div class="request-success"><div style="font-size:52px">✅</div><h2>Request Submitted!</h2><p>Your request has been submitted securely. Qualified technicians can now see a private preview in Available Leads.</p><div class="service-benefit"><strong>20% OFF</strong><br>Your app benefit applies to eligible services. Parts are not included. Your personal contact information stays locked until a verified lead purchase.</div><button class="primary action" onclick="go('home')">Back to Home</button><button onclick="go('serviceRequest')">New Request</button>
+<div class="fallback-card">
+  <h3>⏱️ 24-Hour Service Backup</h3>
+  <p>If no technician has contacted or arrived to help within 24 hours, you can search for a local HVAC company yourself from inside HVAC Doctor AI so you can resolve the problem quickly.</p>
+  <div id="fallbackCountdown" class="fallback-timer">Checking request time…</div>
+  <button id="fallbackCompanyBtn" class="primary action fallback-btn" onclick="openFallbackCompanySearch()" disabled>🔎 Find a Local HVAC Company</button>
+  <p class="small-clause">This backup option does not cancel an existing request automatically. If a technician has already accepted or scheduled your service, contact them before arranging another company.</p>
+</div>
+</div>
+</div>
+</main>
+
+<main id="leadPublic" class="hidden">
+  <div class="doc-header">
+    <div><h2>🔒 HVAC Service Lead</h2><p class="muted">Secure lead access through HVAC Doctor AI</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+
+  <div class="lead-gate">
+    <h3>Lead Preview</h3>
+    <div id="leadPublicSummary" class="lead-mask"></div>
+    <p class="small-clause">Customer name, phone, email, exact street address, and private notes are hidden from this preview.</p>
+  </div>
+
+  <div class="lead-gate">
+    <h3>Unlock Full Customer Information</h3>
+    <div class="lead-price">$29.99</div>
+    <p>Pay the HVAC Doctor AI lead-access fee to unlock this specific lead. After payment is verified, the app issues a code tied only to this lead.</p>
+    <button class="primary action" onclick="startLeadCheckout()">Pay $29.99 & Unlock Lead</button>
+    <div id="leadCheckoutStatus" class="muted"></div>
+  </div>
+
+  <div class="lead-gate">
+    <h3>Already paid?</h3>
+    <div class="unlock-form">
+      <input id="leadOrderNumber" placeholder="Shopify order number, e.g. #1001">
+      <input id="leadBuyerEmail" type="email" placeholder="Email used at checkout">
+      <button onclick="verifyLeadPayment()">Verify Payment & Get Code</button>
+      <div id="leadVerifyStatus" class="muted"></div>
+      <div id="leadIssuedCode" class="lead-code" style="display:none"></div>
+
+      <input id="leadUnlockCode" placeholder="Enter unlock code">
+      <button class="primary" onclick="unlockLead()">Unlock Customer Details</button>
+      <div id="leadUnlockStatus" class="muted"></div>
+    </div>
+  </div>
+
+  <div id="leadPrivateDetails" class="private-data" style="display:none"></div>
+</main>
+
+<main id="leadMarketplace" class="hidden"><div id="leadMarketplaceTop"></div>
+  <div class="doc-header">
+    <div><h2>📍 Available Leads <span id="marketplaceCount" style="font-size:16px"></span></h2><p class="muted">HVAC service opportunities inside HVAC Doctor AI.</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+  <div class="lead-gate">
+    <h3>How lead access works</h3>
+    <p>Preview the service request without private customer information. Unlocking one lead costs <b>$29.99</b>. After verified payment, that lead's customer details become available inside the app.</p>
+  </div>
+  <div class="market-toolbar">
+    <button class="primary" onclick="loadLeadMarketplace()">↻ Refresh Leads</button>
+    <button onclick="go('technician')">Back to Technician</button>
+  </div>
+  <div id="leadMarketplaceStatus" class="muted"></div>
+  <div id="leadMarketplaceList" class="lead-market-grid"></div>
+</main>
+
+<main id="healthPassport" class="hidden">
+  <div class="doc-header">
+    <div><h2>🩺 HVAC Health Passport</h2><p class="muted">Your HVAC system record inside HVAC Doctor AI.</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+
+  <div class="passport-card">
+    <h3>Equipment Information</h3>
+    <div class="passport-grid">
+      <div><label>System Name</label><input id="hpName" placeholder="Main Home AC"></div>
+      <div><label>System Type</label><select id="hpType"><option>Central AC</option><option>Heat Pump</option><option>Mini Split</option><option>Furnace + AC</option><option>Package Unit</option><option>Other</option></select></div>
+      <div><label>Brand</label><input id="hpBrand" placeholder="Carrier"></div>
+      <div><label>Model</label><input id="hpModel"></div>
+      <div><label>Serial Number</label><input id="hpSerial"></div>
+      <div><label>Approx. Installation Year</label><input id="hpYear" inputmode="numeric" placeholder="2019"></div>
+      <div><label>Capacity / Tons</label><input id="hpCapacity" placeholder="3.5 Ton"></div>
+      <div><label>Location</label><input id="hpLocation" placeholder="Home / Upstairs / Office"></div>
+      <div class="full"><label>Notes</label><textarea id="hpNotes" placeholder="Important equipment notes"></textarea></div>
+    </div>
+    <button class="primary action" onclick="saveHealthPassport()">Save Equipment</button>
+    <div id="hpSaveStatus" class="muted"></div>
+  </div>
+
+  <div class="passport-card">
+    <h3>System Health</h3>
+    <div class="health-score">
+      <div id="hpScore" class="health-number">—</div>
+      <div><b id="hpScoreLabel">Add equipment information</b><div class="muted">Health score is an informational estimate based on the data saved in HVAC Doctor AI. It is not a guarantee of equipment condition or remaining life.</div></div>
+    </div>
+    <div id="hpHealthRows"></div>
+    <div id="hpRecommendation" class="lead-gate"></div>
+    <button class="action" onclick="go('scan')">Run New Diagnosis</button>
+  </div>
+
+  <div class="passport-card">
+    <h3>Service & Diagnosis History</h3>
+    <div id="hpHistory"></div>
+    <button class="action" onclick="addPassportHistory()">+ Add Service / Repair Record</button>
+  </div>
+
+  <div class="passport-card">
+    <h3>Privacy & Technician Sharing</h3>
+    <label><input id="hpShare" type="checkbox" style="width:auto" onchange="savePassportShare()"> Allow relevant HVAC Passport information to be shared with an authorized technician after lead access is verified.</label>
+    <p class="small-clause">Contact information remains protected by the existing lead-access system. This setting is intended for future AI Job Brief integration.</p>
+  </div>
+
+  <button onclick="go('customer')">Back to Customer</button>
+
+<div class="vault-lock">
+  <h3>🔐 Private Passport Access</h3>
+  <span class="vault-badge">Customer Controlled</span>
+  <p class="muted">Set a private PIN for this device and designate the HVAC company allowed to receive Passport information after you authorize sharing.</p>
+  <div class="passport-grid">
+    <div><label>Customer PIN</label><input id="hpPin" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digits"></div>
+    <div><label>Confirm PIN</label><input id="hpPin2" type="password" inputmode="numeric" maxlength="8"></div>
+    <div><label>Designated Company</label><input id="hpCompany" placeholder="Company name"></div>
+    <div><label>Company Access Code</label><input id="hpCompanyCode" placeholder="Create a code to share with that company"></div>
+  </div>
+  <button class="primary action" onclick="savePassportVault()">Save Private Access</button>
+  <div id="hpVaultStatus" class="muted"></div>
+  <p class="small-clause">This v8.27 vault protects access on this device and records the designated company. Production-grade cross-device access will require authenticated customer/company accounts and server-side authorization.</p>
+</div>
+</main>
+
+<main id="marketEstimate" class="hidden">
+  <div class="doc-header">
+    <div><h2>💰 Competitive Market Estimate</h2><p class="muted">A transparent benchmark to help customers understand a reasonable service range before choosing a company.</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+
+  <div class="market-est-card">
+    <div class="market-grid">
+      <div><label>Service Type</label>
+        <select id="meService" onchange="renderMarketEstimate()">
+          <option>Diagnostic / Service Call</option>
+          <option>Maintenance / Tune-Up</option>
+          <option>Capacitor Replacement</option>
+          <option>Contactor Replacement</option>
+          <option>Thermostat Replacement</option>
+          <option>Blower Motor Repair</option>
+          <option>Condenser Fan Motor</option>
+          <option>Drain / Water Leak Service</option>
+          <option>Mini Split Installation</option>
+          <option>Central AC Replacement</option>
+          <option>Heat Pump Replacement</option>
+        </select>
+      </div>
+      <div><label>Property Type</label><select id="meProperty" onchange="renderMarketEstimate()"><option>Residential</option><option>Commercial</option></select></div>
+      <div><label>City</label><input id="meCity" placeholder="Orlando"></div>
+      <div><label>State / Region</label><input id="meState" placeholder="Florida"></div>
+      <div><label>System Size</label><select id="meSize" onchange="renderMarketEstimate()"><option>Small / 1–2 Ton</option><option selected>Medium / 2.5–4 Ton</option><option>Large / 4.5–6+ Ton</option></select></div>
+      <div><label>Urgency</label><select id="meUrgency" onchange="renderMarketEstimate()"><option>Standard</option><option>Same Day</option><option>After Hours / Emergency</option></select></div>
+    </div>
+
+    <div class="market-range" id="meRange">$—</div>
+    <div id="meExplanation" class="muted"></div>
+
+    <div class="compare-list">
+      <div class="compare-row"><span>Lower market range</span><b id="meLow">$—</b></div>
+      <div class="compare-row"><span>Typical market range</span><b id="meMid">$—</b></div>
+      <div class="compare-row"><span>Upper market range</span><b id="meHigh">$—</b></div>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">🛡️</div>
+      <div><h3>Customer Confidence</h3><p>This is an informational benchmark, not a quote from any named company. Actual company pricing can vary based on diagnosis, parts, labor, permits, equipment, warranties, location and availability.</p></div>
+    </div>
+
+    <button class="primary action" onclick="go('requestTech')">Compare Nearby HVAC Companies</button>
+    <button class="action" onclick="go('serviceRequest')">Request Service Through HVAC Doctor AI</button>
+  </div>
+</main>
+
+<main id="visualAI" class="hidden">
+  <div class="doc-header">
+    <div><h2>🤖 Visual HVAC AI</h2><p class="muted">Products, parts and complete systems explained visually.</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+
+  <div class="ai-visual-grid">
+    <button class="ai-visual-card" onclick="openVisualAI('capacitor')"><img src="visual-capacitor.svg"><h3>Dual Run Capacitor</h3><p>What it does, ratings, symptoms and compatibility.</p></button>
+    <button class="ai-visual-card" onclick="openVisualAI('contactor')"><img src="visual-contactor.svg"><h3>Contactor</h3><p>How the outdoor unit receives switched power.</p></button>
+    <button class="ai-visual-card" onclick="openVisualAI('condenser')"><img src="visual-condenser.svg"><h3>Outdoor Condenser</h3><p>Fan, coil, compressor and heat rejection explained.</p></button>
+    <button class="ai-visual-card" onclick="openVisualAI('airhandler')"><img src="visual-air-handler.svg"><h3>Air Handler</h3><p>Blower, indoor coil, filter and condensate path.</p></button>
+    <button class="ai-visual-card" onclick="openVisualAI('heatpump')"><img src="visual-heat-pump.svg"><h3>Heat Pump</h3><p>Cooling and heating operation in one system.</p></button>
+    <button class="ai-visual-card" onclick="openVisualAI('minisplit')"><img src="visual-mini-split.svg"><h3>Mini Split</h3><p>Ductless indoor and outdoor system layout.</p></button>
+  </div>
+</main>
+
+<main id="visualAIDetail" class="hidden">
+  <div id="visualAIDetailContent"></div>
+  <button onclick="go('visualAI')">Back to Visual HVAC AI</button>
+</main>
+
+<main id="referClient" class="hidden">
+  <div class="doc-header">
+    <div><h2>🎁 Refer a Client</h2><p class="muted">Create a referral code that can be verified by an HVAC technician/company inside HVAC Doctor AI.</p></div>
+    <img class="doc-logo" src="hvac-doctor-ai-logo.jpg" alt="HVAC Doctor AI">
+  </div>
+
+  <div class="referral-card">
+    <div class="passport-grid">
+      <div><label>Your Name</label><input id="refFromName"></div>
+      <div><label>Your Email</label><input id="refFromEmail" type="email"></div>
+      <div><label>Referred Customer Name</label><input id="refToName"></div>
+      <div><label>Referred Customer Email</label><input id="refToEmail" type="email"></div>
+    </div>
+
+    <div class="service-benefit">
+      <b>Referral Benefit</b><br>
+      <strong>+10% OFF</strong><br>
+      <span>When the referral code is verified by the technician, the referred customer receives an additional 10% discount on eligible HVAC services. Combined with the existing 20% app benefit, eligible service savings can total 30%. Parts are excluded.</span>
+    </div>
+
+    <button class="primary action" onclick="createReferralCode()">Generate Referral Code</button>
+    <div id="refCreateStatus" class="muted"></div>
+
+    <div id="refCodeBox" style="display:none">
+      <div id="referralCode" class="referral-code"></div>
+      <button onclick="copyReferralCode()">Copy Code</button>
+      <p class="small-clause">Give this code to the referred customer. They show it to the HVAC technician/company, who verifies it in Technician mode.</p>
+    </div>
+  </div>
+
+  <button onclick="go('customer')">Back to Customer</button>
+</main>
+
+<main id="serviceOffice" class="hidden">
+  <button onclick="go('technician')">← Back</button>
+  <h2>🗂️ HVAC Doctor AI Service Office</h2>
+  <p class="muted">Keep the customer record, today’s work, diagnosis, estimates, approvals, invoices and electronic signatures together.</p>
+  <div class="office-tabs">
+    <button class="primary" onclick="showOfficePanel('customerRecord')">👤 Customer Record</button>
+    <button onclick="go('estimates');initEstimateFromCustomer()">📋 New Estimate</button>
+    <button onclick="go('invoices');initInvoiceFromCustomer()">🧾 New Invoice</button>
+  </div>
+  <div class="office-card" id="customerRecord">
+    <h3>👤 Customer & Equipment Record</h3>
+    <div class="office-grid">
+      <div><label>Customer Name</label><input id="crName"></div>
+      <div><label>Phone</label><input id="crPhone" type="tel"></div>
+      <div><label>Email</label><input id="crEmail" type="email"></div>
+      <div><label>Service Date</label><input id="crDate" type="date"></div>
+      <div class="full"><label>Service Address</label><input id="crAddress"></div>
+      <div><label>System Type</label><select id="crSystem"><option>Central / Split</option><option>Heat Pump</option><option>Package Unit</option><option>Mini-Split</option><option>Other</option></select></div>
+      <div><label>Brand / Model</label><input id="crEquipment" placeholder="Goodman / GSX... "></div>
+      <div class="full"><label>Diagnostic Result</label><textarea id="crDiagnosis" rows="3" placeholder="Result received from HVAC Doctor AI Touch or app"></textarea></div>
+      <div class="full"><label>Work Performed Today</label><textarea id="crWork" rows="3" placeholder="What was checked, repaired or replaced"></textarea></div>
+      <div class="full"><label>Technician Notes</label><textarea id="crNotes" rows="3"></textarea></div>
+    </div>
+    <button class="primary action" onclick="saveCustomerRecord()">Save Customer Record</button>
+    <div id="crStatus" class="muted"></div>
+  </div>
+  <div class="office-card"><h3>Recent Customer Records</h3><div id="customerRecords"></div></div>
+</main>
+
+<main id="estimates" class="hidden">
+  <button onclick="go('serviceOffice')">← Service Office</button><h2>📋 Estimate</h2>
+  <div class="office-card">
+    <div class="office-grid">
+      <div><label>Estimate #</label><input id="estNumber"></div><div><label>Date</label><input id="estDate" type="date"></div>
+      <div><label>Valid Until</label><input id="estValid" type="date"></div><div><label>Customer</label><input id="estCustomer"></div>
+      <div><label>Phone</label><input id="estPhone"></div><div><label>Email</label><input id="estEmail"></div>
+      <div class="full"><label>Address</label><input id="estAddress"></div>
+      <div class="full"><label>Diagnosis / Scope</label><textarea id="estNotes" rows="3"></textarea></div>
+    </div>
+    <h3>Recommended Work</h3><div class="line-row"><b>Service / Item</b><b>Qty</b><b>Rate</b><b>Amount</b><span></span></div>
+    <div id="estimateLines"></div><button onclick="addEstimateLine()">+ Add Line</button>
+    <div class="office-grid" style="margin-top:10px"><div><label>Tax %</label><input id="estTax" type="number" value="0" oninput="recalcEstimate()"></div><div><label>Discount</label><div><button class="discount-btn" onclick="setEstimateDiscount(0,this)">0%</button> <button class="discount-btn" onclick="setEstimateDiscount(10,this)">10%</button> <button class="discount-btn" onclick="setEstimateDiscount(20,this)">20%</button></div></div></div>
+    <div class="total-line"><span>Subtotal</span><strong id="estSubtotal">$0.00</strong></div><div class="total-line"><span>Discount</span><strong id="estDiscountAmount">-$0.00</strong></div><div class="total-line"><span>ESTIMATE TOTAL</span><strong id="estTotal">$0.00</strong></div>
+    <button class="action" onclick="saveEstimate()">Save Draft</button><button class="primary action" onclick="prepareSignature('estimate')">✍️ Customer Approve & Sign</button>
+    <div id="estimateStatus" class="muted"></div>
+  </div>
+  <div class="office-card"><h3>Saved Estimates</h3><div id="savedEstimates"></div></div>
+</main>
+
+<main id="invoices" class="hidden">
+  <button onclick="go('serviceOffice')">← Service Office</button><h2>🧾 Invoice</h2>
+  <div class="office-card">
+    <div class="office-grid">
+      <div><label>Invoice #</label><input id="invNumber"></div><div><label>Date</label><input id="invDate" type="date"></div>
+      <div><label>Customer</label><input id="invCustomer"></div><div><label>Phone</label><input id="invPhone"></div>
+      <div><label>Email</label><input id="invEmail"></div><div class="full"><label>Address</label><input id="invAddress"></div>
+      <div class="full"><label>Work Completed / Notes</label><textarea id="invNotes" rows="3"></textarea></div>
+    </div>
+    <h3>Completed Work</h3><div class="line-row"><b>Service / Item</b><b>Qty</b><b>Rate</b><b>Amount</b><span></span></div>
+    <div id="invoiceLines"></div><button onclick="addInvoiceLine()">+ Add Line</button>
+    <div class="office-grid" style="margin-top:10px"><div><label>Tax %</label><input id="invTax" type="number" value="0" oninput="recalcInvoice()"></div><div><label>Discount</label><div><button class="discount-btn" onclick="setInvoiceDiscount(0,this)">0%</button> <button class="discount-btn" onclick="setInvoiceDiscount(10,this)">10%</button> <button class="discount-btn" onclick="setInvoiceDiscount(20,this)">20%</button></div></div></div>
+    <div class="total-line"><span>Subtotal</span><strong id="invSubtotal">$0.00</strong></div><div class="total-line"><span>Discount</span><strong id="invDiscountAmount">-$0.00</strong></div><div class="total-line"><span>INVOICE TOTAL</span><strong id="invTotal">$0.00</strong></div>
+    <button class="action" onclick="saveInvoice()">Save Invoice</button><button class="primary action" onclick="prepareSignature('invoice')">✍️ Customer Sign Invoice</button>
+    <div id="invoiceStatus" class="muted"></div>
+  </div>
+  <div class="office-card"><h3>Saved Invoices</h3><div id="savedInvoices"></div></div>
+</main>
+
+<main id="signature" class="hidden">
+  <button onclick="signatureBack()">← Back</button><h2>✍️ Electronic Signature</h2>
+  <div class="office-card">
+    <span id="sigDocType" class="doc-status">Document</span><h3 id="sigTitle">Customer Approval</h3>
+    <div id="sigSummary" class="approval-box"></div>
+    <label>Signer Full Name</label><input id="sigName" placeholder="Customer full name">
+    <label style="display:block;margin-top:10px"><input id="sigConsent" type="checkbox" style="width:auto"> I reviewed this document and agree to sign electronically.</label>
+    <div class="signature-wrap"><canvas id="signaturePad" class="signature-pad"></canvas></div>
+    <div class="signature-actions"><button onclick="clearSignature()">Clear</button><button class="primary" onclick="completeSignature()">Approve & Sign</button></div>
+    <p class="muted" style="font-size:11px">Prototype: stores the signature, signer, date/time and a snapshot of the approved document on this device. Production deployment should use secure server storage, immutable document versions and a complete audit trail.</p>
+    <div id="sigStatus" class="muted"></div>
+  </div>
+</main>
+
+<main id="settings" class="hidden"><h2>⚙️ <span data-en="Settings" data-es="Ajustes">Settings</span></h2><div class="card"><p data-en="English is primary; Spanish translation is available throughout the app." data-es="El inglés es el idioma principal; la traducción al español está disponible en toda la app.">English is primary; Spanish translation is available throughout the app.</p></div></main></div><div id="toast" class="toast"></div><nav class="nav"><button onclick="go('home')">⌂<br>Home</button><button onclick="go('scan')">⌾<br>Scan</button><button onclick="go('ai')">🤖<br>AI</button><button onclick="go('store')">🛒<br>Store</button><button onclick="go('settings')">⚙<br>Settings</button></nav><script>const ids=['home','customer','technician','scan','diagnosis','store','techs','requestTech','techMatch','techBooking','servicePayment','steps','ai','settings','appReview','returnsPolicy','toolsHub','serviceRequest','requestSubmitted','leadPublic','leadMarketplace','healthPassport','marketEstimate','visualAI','visualAIDetail','referClient','serviceOffice','estimates','invoices','signature'];let L='en',productsLoaded=false;function go(x){
+  const target=document.getElementById(x);
+  if(!target){console.error('Missing screen:',x);return}
+  document.querySelectorAll('main').forEach(el=>el.classList.add('hidden'));
+  target.classList.remove('hidden');
+  document.getElementById('categoryMenu')?.classList.remove('open');
+  try{history.replaceState(null,'','#'+x)}catch(e){}
+  window.scrollTo(0,0);
+  if(x==='store'&&!productsLoaded)loadProducts();
+  if(x==='technician')setTimeout(()=>{renderTechnicianAccess?.();refreshAvailableLeadCount?.()},0);
+  if(x==='leadMarketplace')setTimeout(()=>window.scrollTo(0,0),0);
+  if(x==='healthPassport')setTimeout(()=>renderHealthPassport?.(),0);
+}function setLang(x){L=x;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.getAttribute('data-'+x)||e.getAttribute('data-en'));document.documentElement.lang=x;localStorage.setItem('hvac-language',x);if(productsLoaded)loadProducts(true)}function mode(x){localStorage.setItem('mode',x)}function diagnose(){go('diagnosis');toast(L==='en'?'Preliminary analysis complete':'Análisis preliminar completado')}function toast(x){let t=document.getElementById('toast');t.textContent=x;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}function money(amount,currency){try{return new Intl.NumberFormat(L==='es'?'es-US':'en-US',{style:'currency',currency}).format(Number(amount))}catch{return '$'+amount}}function esc(v=''){return String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}async function loadProducts(force=false){if(productsLoaded&&!force)return;const status=document.getElementById('storeStatus'),list=document.getElementById('productList');status.textContent=L==='en'?'Connecting to MarketFlow25…':'Conectando con MarketFlow25…';list.innerHTML='';try{const c=new AbortController();const timer=setTimeout(()=>c.abort(),12000);const r=await fetch('/.netlify/functions/shopify-products',{cache:'no-store',signal:c.signal});clearTimeout(timer);const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Store connection failed');productsLoaded=true;const items=d.products||[];if(!items.length){status.textContent=L==='en'?'Connected. No products are published to this storefront yet.':'Conectado. Todavía no hay productos publicados para este storefront.';return}status.textContent=(L==='en'?'Connected to MarketFlow25 • ':'Conectado a MarketFlow25 • ')+items.length+(L==='en'?' products':' productos');list.innerHTML=items.map(p=>{const v=(p.variants?.nodes||[]).find(x=>x.availableForSale)||p.variants?.nodes?.[0];if(!v)return'';const img=p.featuredImage?.url?`<img src="${esc(p.featuredImage.url)}" alt="${esc(p.featuredImage.altText||p.title)}">`:'<div style="width:88px;height:88px;display:grid;place-items:center;background:#071522;border-radius:12px">🔧</div>';const avail=v.availableForSale;const stock=avail?(L==='en'?'Available':'Disponible'):(L==='en'?'Out of stock':'Agotado');return `<div class="card product">${img}<div><b>${esc(p.title)}</b><div class="price">${money(v.price.amount,v.price.currencyCode)}</div><div class="stock">${esc(v.title==='Default Title'?'':v.title+' • ')}${stock}</div><button class="primary ${avail?'':'disabled'}" style="margin-top:8px" onclick="buyNow('${esc(v.id)}',this)">${L==='en'?'Buy / Checkout':'Comprar / Checkout'}</button></div></div>`}).join('')}catch(e){status.textContent=(L==='en'?'Shopify connection error: ':'Error de conexión con Shopify: ')+e.message;list.innerHTML=''}}async function buyNow(merchandiseId,btn){const old=btn.textContent;btn.disabled=true;btn.textContent=L==='en'?'Preparing checkout…':'Preparando checkout…';try{const c=new AbortController();const timer=setTimeout(()=>c.abort(),12000);const r=await fetch('/.netlify/functions/shopify-cart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({merchandiseId,quantity:1}),signal:c.signal});clearTimeout(timer);const d=await r.json();if(!r.ok||!d.ok||!d.cart?.checkoutUrl)throw new Error(d.error||'Checkout could not be created');window.location.assign(d.cart.checkoutUrl)}catch(e){toast((L==='en'?'Checkout error: ':'Error de checkout: ')+e.message);btn.disabled=false;btn.textContent=old}}
+document.addEventListener('click', function(e){
+  const el=e.target.closest('[data-go]');
+  if(el){ e.preventDefault(); go(el.getAttribute('data-go')); }
+});
+window.addEventListener('error', function(e){
+  const t=document.getElementById('toast');
+  if(t){t.textContent='App error: '+(e.message||'Unknown error');t.style.display='block';}
+});
+const savedLang=localStorage.getItem('hvac-language');if(savedLang&&['en','es'].includes(savedLang)){document.getElementById('lang').value=savedLang;setLang(savedLang)}go('home');if('serviceWorker' in navigator){window.addEventListener('load',async()=>{try{const r=await navigator.serviceWorker.register('/sw.js');r.update()}catch(e){console.warn(e)}})}
+document.getElementById('homeSearch')?.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){go('store');}
+});
+
+
+
+
+let serviceState={lat:null,lng:null,providers:[],selected:null,requestId:null};
+function svcVal(id){return document.getElementById(id)?.value?.trim()||''}
+function providerLabel(i){return `Verified HVAC Partner #${i+1}`}
+function findNearbyHVAC(){
+ const st=document.getElementById('geoStatus');
+ if(!navigator.geolocation){st.textContent='Location is not supported on this device.';return}
+ st.textContent='Requesting your location…';
+ navigator.geolocation.getCurrentPosition(async pos=>{
+   serviceState.lat=pos.coords.latitude;serviceState.lng=pos.coords.longitude;
+   st.textContent='Location received. Finding nearby HVAC providers…';
+   try{
+     const r=await fetch('/.netlify/functions/nearby-technicians',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:serviceState.lat,lng:serviceState.lng})});
+     const data=await r.json();
+     if(!r.ok||!data.ok)throw new Error(data.error||'Unable to find providers');
+     serviceState.providers=data.providers||[];
+     renderProviders(); go('techMatch');
+   }catch(e){st.textContent='Technician matching setup needed: '+e.message}
+ },()=>{st.textContent='Location permission was not granted. Please enable location and try again.'},{timeout:12000,maximumAge:300000});
+}
+
+async function findHVACByTypedLocation(){
+ const st=document.getElementById('geoStatus');
+ const city=svcVal('svcCity'),region=svcVal('svcRegion'),zip=svcVal('svcZip'),country=svcVal('svcCountry');
+ const locationText=[city,region,zip,country].filter(Boolean).join(', ');
+ if(!locationText){st.textContent='Enter at least a city, region, postal code, or country.';return}
+ st.textContent='Searching HVAC providers in '+locationText+'…';
+ try{
+   const r=await fetch('/.netlify/functions/nearby-technicians',{
+     method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({locationText})
+   });
+   const data=await r.json();
+   if(!r.ok||!data.ok)throw new Error(data.error||'Unable to find providers');
+   serviceState.providers=data.providers||[];
+   renderProviders();
+   go('techMatch');
+ }catch(e){st.textContent='Technician matching setup needed: '+e.message}
+}
+function renderProviders(){
+ const box=document.getElementById('providerResults');
+ box.innerHTML=serviceState.providers.length?serviceState.providers.map((p,i)=>`<div class="provider-card"><div class="provider-top"><div><div class="provider-name">${providerLabel(i)}</div><div class="provider-meta">⭐ ${p.rating||'New'} ${p.reviews?`(${p.reviews} reviews)`:''}<br>📍 ${p.distanceMiles!=null?p.distanceMiles.toFixed(1)+' mi away':'Nearby'}</div></div><span class="provider-badge">${p.openNow===true?'Open now':p.openNow===false?'Closed':'Hours vary'}</span></div><div class="provider-badges"><span class="provider-badge">Matched by location</span><span class="provider-badge">Contact hidden</span></div><button class="primary provider-select" onclick="chooseProvider(${i})">Select this provider</button></div>`).join(''):'<div class="dispatch-box">No providers were returned for this location.</div>';
+}
+function chooseProvider(i){
+ serviceState.selected=serviceState.providers[i];
+ document.getElementById('selectedProviderSummary').innerHTML=`<b>${providerLabel(i)}</b><br><span class="muted">⭐ ${serviceState.selected.rating||'New'} • ${serviceState.selected.distanceMiles!=null?serviceState.selected.distanceMiles.toFixed(1)+' mi away':'Nearby'}<br>Company contact details are protected by HVAC Doctor AI.</span>`;
+ go('techBooking');
+}
+async function submitServiceRequest(){
+ const status=document.getElementById('bookingStatus');
+ const required=[['svcName','name'],['svcPhone','phone'],['svcEmail','email'],['svcAddress','service address'],['svcDate','preferred date']];
+ for(const [id,label] of required){if(!svcVal(id)){status.innerHTML=`<div class="dispatch-box">Please enter your ${label}.</div>`;return}}
+ if(!serviceState.selected){status.innerHTML='<div class="dispatch-box">Please select a provider first.</div>';return}
+ try{
+   const payload={customer:{name:svcVal('svcName'),phone:svcVal('svcPhone'),email:svcVal('svcEmail'),city:svcVal('svcCity'),region:svcVal('svcRegion'),zip:svcVal('svcZip'),country:svcVal('svcCountry')},serviceType:document.getElementById('serviceType')?.value||'AC Diagnostic & Repair',problem:svcVal('svcProblem'),address:svcVal('svcAddress'),preferredDate:svcVal('svcDate'),preferredTime:document.getElementById('svcTime')?.value||'',providerPlaceId:serviceState.selected.placeId};
+   const r=await fetch('/.netlify/functions/service-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const data=await r.json(); if(!r.ok||!data.ok)throw new Error(data.error||'Could not create service request');
+   serviceState.requestId=data.requestId;
+   document.getElementById('paymentSummary').innerHTML=`<b>Service Request ${data.requestId}</b><br><span class="muted">${payload.serviceType}<br>${payload.preferredDate} • ${payload.preferredTime}<br>${payload.address}</span>`;
+   go('servicePayment');
+ }catch(e){status.innerHTML=`<div class="dispatch-box">${e.message}</div>`}
+}
+async function startServiceCheckout(){
+ const s=document.getElementById('servicePayStatus');s.textContent='Opening secure HVAC Doctor AI checkout…';
+ try{
+   const r=await fetch('/.netlify/functions/service-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId:serviceState.requestId})});
+   const data=await r.json(); if(!r.ok||!data.ok)throw new Error(data.error||'Unable to start payment');
+   location.href=data.checkoutUrl;
+ }catch(e){s.textContent='Payment setup needed: '+e.message}
+}
+
+
+
+function setServicePreset(name){
+ const el=document.getElementById('serviceType');
+ if(el) el.value=name;
+}
+
+let aiState={topic:null,stage:0,answers:{}};
+
+function chatAdd(who,text,buttons=[]){
+ const c=document.getElementById('aiChat'); if(!c)return;
+ const safe=String(text).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ const btns=buttons.length?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+buttons.map(b=>`<button onclick="precisionAnswer('${b.value}')">${b.label}</button>`).join('')+'</div>':'';
+ c.insertAdjacentHTML('beforeend',`<div class="card"><b>${who}</b><p>${safe}</p>${btns}</div>`);
+ c.scrollTop=c.scrollHeight;
+}
+
+function detectTopic(q){
+ const x=q.toLowerCase();
+ if(/burn|smoke|spark|quemad|humo|chispa/.test(x)) return 'hazard';
+ if(/outdoor.*(not|doesn|won't|off)|condenser.*(not|off)|unit outside.*(not|off)/.test(x)) return 'outdoor_off';
+ if(/not cool|no cool|warm air|hot air|no enfr|aire caliente/.test(x)) return 'not_cooling';
+ if(/weak airflow|little air|low airflow|poco aire|flujo debil|flujo débil/.test(x)) return 'weak_airflow';
+ if(/ice|frozen|freez|hielo|congel/.test(x)) return 'ice';
+ if(/water|leak|drip|agua|fuga|gote/.test(x)) return 'water';
+ if(/noise|buzz|grind|rattle|ruido|zumb|golpe/.test(x)) return 'noise';
+ return 'unknown';
+}
+
+function startPrecision(topic){
+ aiState={topic,stage:0,answers:{}};
+ if(topic==='hazard'){
+   chatAdd('HVAC Doctor AI','Turn the system off. Burning smell, smoke, sparks, or repeated breaker trips require a qualified HVAC technician. Do not touch the equipment.');
+   return;
+ }
+ if(topic==='outdoor_off'){
+   chatAdd('HVAC Doctor AI','The indoor fan runs but the outdoor unit does not start. First question: Is the thermostat definitely set to COOL and below room temperature?',[
+     {label:'Yes',value:'yes'},{label:'No / Not sure',value:'no'}
+   ]); return;
+ }
+ if(topic==='not_cooling'){
+   chatAdd('HVAC Doctor AI','Let’s narrow down “not cooling.” Is air coming from the indoor vents?',[
+     {label:'Yes, normal airflow',value:'normal_air'},{label:'Yes, but weak',value:'weak_air'},{label:'No airflow',value:'no_air'}
+   ]); return;
+ }
+ if(topic==='weak_airflow'){
+   chatAdd('HVAC Doctor AI','Is the airflow weak at every vent, or only in one/few rooms?',[
+     {label:'All vents',value:'all'},{label:'One/few rooms',value:'few'}
+   ]); return;
+ }
+ if(topic==='ice'){
+   chatAdd('HVAC Doctor AI','Turn COOL off at the thermostat and do not scrape the ice. Is the accessible air filter visibly dirty or heavily restricted?',[
+     {label:'Yes',value:'dirty_filter'},{label:'No',value:'filter_ok'},{label:'Not sure',value:'unknown_filter'}
+   ]); return;
+ }
+ if(topic==='water'){
+   chatAdd('HVAC Doctor AI','Keep water away from electrical parts. Is the water coming from the indoor air handler/furnace area or from another location?',[
+     {label:'Indoor unit',value:'indoor'},{label:'Other / Not sure',value:'other'}
+   ]); return;
+ }
+ if(topic==='noise'){
+   chatAdd('HVAC Doctor AI','What best describes the sound?',[
+     {label:'Buzzing',value:'buzz'},{label:'Grinding',value:'grind'},{label:'Rattling',value:'rattle'},{label:'Clicking',value:'click'}
+   ]); return;
+ }
+ chatAdd('HVAC Doctor AI','I need one more detail. Is the main issue no cooling, weak airflow, outdoor unit not starting, ice, water leak, or unusual noise?');
+}
+
+function precisionAnswer(ans){
+ const t=aiState.topic; aiState.answers[aiState.stage]=ans; aiState.stage++;
+
+ if(t==='outdoor_off' && aiState.stage===1){
+   if(ans==='no'){chatAdd('HVAC Doctor AI','Set the thermostat to COOL and several degrees below room temperature. Wait about 5 minutes. If the outdoor unit still does not start, tell me and I’ll continue.');return;}
+   chatAdd('HVAC Doctor AI','Good. From a safe distance, do you hear any humming/clicking from the outdoor unit?',[
+     {label:'Humming / clicking',value:'hum'},{label:'Completely silent',value:'silent'}
+   ]);return;
+ }
+ if(t==='outdoor_off' && aiState.stage===2){
+   if(ans==='hum') chatAdd('HVAC Doctor AI','That pattern can point to a start-component, contactor, motor, or power-delivery issue. Because confirming those requires electrical testing inside the unit, customer mode should stop here. Request a technician for electrical diagnosis.');
+   else chatAdd('HVAC Doctor AI','A completely silent outdoor unit can be caused by control signal, disconnect/breaker, contactor, low-voltage control, or equipment protection. Do not open panels. If the breaker is visibly tripped, reset it only once. If it trips again, stop and request service.');
+   return;
+ }
+
+ if(t==='not_cooling' && aiState.stage===1){
+   if(ans==='no_air'){chatAdd('HVAC Doctor AI','No indoor airflow shifts the diagnosis toward thermostat/control, blower, power, door switch, or indoor-unit issues. Check only that the thermostat has power and that the accessible filter is not completely blocked. If the blower still does not run, request service.');return;}
+   if(ans==='weak_air'){chatAdd('HVAC Doctor AI','Weak airflow can prevent proper cooling. Check open supply vents, clear return grilles, and the accessible filter. If airflow stays weak, the blower, coil, or duct system needs professional inspection.');return;}
+   chatAdd('HVAC Doctor AI','Normal indoor airflow. Next: Is the outdoor unit running?',[
+     {label:'Yes',value:'outdoor_yes'},{label:'No',value:'outdoor_no'},{label:'Not sure',value:'outdoor_unknown'}
+   ]);return;
+ }
+ if(t==='not_cooling' && aiState.stage===2){
+   if(ans==='outdoor_no'){aiState.topic='outdoor_off';aiState.stage=1;chatAdd('HVAC Doctor AI','That narrows it down. The indoor airflow is normal but the outdoor unit is not running. From a safe distance, do you hear humming/clicking?',[
+     {label:'Humming / clicking',value:'hum'},{label:'Completely silent',value:'silent'}
+   ]);return;}
+   if(ans==='outdoor_yes') chatAdd('HVAC Doctor AI','If both indoor airflow and the outdoor unit are running but the air is still warm, common possibilities include restricted heat transfer, refrigerant-side problems, compressor performance, or incorrect system operation. Check only the filter and unobstructed outdoor airflow. Refrigerant/pressure testing requires a qualified technician.');
+   else chatAdd('HVAC Doctor AI','From a safe distance, observe whether the outdoor fan is spinning and whether you hear the unit operating. Do not open the panel. Then tell me what you see.');
+   return;
+ }
+
+ if(t==='weak_airflow' && aiState.stage===1){
+   if(ans==='few') chatAdd('HVAC Doctor AI','Weak airflow in only one/few rooms is more consistent with closed/damaged dampers, duct restrictions/leaks, or room-specific balancing. Confirm vents are open and not blocked. A duct inspection may be needed.');
+   else chatAdd('HVAC Doctor AI','Weak airflow at all vents is more consistent with a dirty filter, blower issue, dirty/frozen coil, or major return-air restriction. Check the accessible filter first. If clean and airflow is still weak, request professional inspection.');
+   return;
+ }
+
+ if(t==='ice' && aiState.stage===1){
+   if(ans==='dirty_filter') chatAdd('HVAC Doctor AI','A heavily restricted filter can contribute to coil icing. Leave cooling OFF until the ice is fully melted, replace the filter with the correct size/type, then monitor. If ice returns, stop using cooling and request service.');
+   else chatAdd('HVAC Doctor AI','If the filter is not heavily restricted, recurring ice can involve airflow, blower, coil, or refrigerant-side issues. Leave cooling OFF until thawed and request a qualified HVAC technician if ice returns.');
+   return;
+ }
+
+ if(t==='water' && aiState.stage===1){
+   if(ans==='indoor') chatAdd('HVAC Doctor AI','Water at the indoor unit commonly involves condensate drainage, drain pan overflow, icing/thawing, or related airflow issues. Turn cooling off if water threatens property. Do not open electrical compartments. Persistent leaking needs service.');
+   else chatAdd('HVAC Doctor AI','Please avoid standing water near electrical equipment. If you can safely identify the exact location without opening panels, tell me where the water appears.');
+   return;
+ }
+
+ if(t==='noise' && aiState.stage===1){
+   const map={
+    buzz:'Buzzing can involve relays/contactors, motors, transformers, or start components. If the equipment is not operating normally, stop and request electrical diagnosis.',
+    grind:'Grinding often suggests a mechanical motor/blower/fan bearing issue. Turn the system off to avoid further damage and request service.',
+    rattle:'Rattling may be loose exterior panels/debris or mechanical vibration. Do not open energized equipment. If the noise is strong or worsening, request inspection.',
+    click:'A single click at startup can be normal; repeated clicking without startup may indicate a control/contactor/power issue. If the system does not start, request diagnosis.'
+   };
+   chatAdd('HVAC Doctor AI',map[ans]||'That sound needs further diagnosis.');return;
+ }
+}
+
+function askPrecisionAI(){
+ const inp=document.getElementById('aiQuestion'); if(!inp)return;
+ const q=inp.value.trim(); if(!q)return;
+ chatAdd('You',q); inp.value='';
+ startPrecision(detectTopic(q));
+}
+function precisionQuick(q){const i=document.getElementById('aiQuestion');if(i){i.value=q;askPrecisionAI()}}
+document.getElementById('aiQuestion')?.addEventListener('keydown',e=>{if(e.key==='Enter')askPrecisionAI()});
+
+
+
+function money(n){return '$'+(Number(n)||0).toFixed(2)}
+function uid(prefix){return prefix+'-'+Date.now().toString(36).toUpperCase()}
+
+function lineRow(kind,data={}){
+  const id=kind+'-'+Math.random().toString(36).slice(2,8);
+  return `<div class="line-row" id="${id}">
+    <input class="desc" placeholder="Item / Service" value="${data.desc||''}" oninput="${kind==='inv'?'recalcInvoice':'recalcEstimate'}()">
+    <input class="qty" type="number" step="1" min="0" value="${data.qty||1}" oninput="${kind==='inv'?'recalcInvoice':'recalcEstimate'}()">
+    <input class="rate" type="number" step="0.01" min="0" value="${data.rate||0}" oninput="${kind==='inv'?'recalcInvoice':'recalcEstimate'}()">
+    <input class="amt" readonly value="$0.00">
+    <button class="remove" onclick="document.getElementById('${id}').remove();${kind==='inv'?'recalcInvoice':'recalcEstimate'}()">✕</button>
+  </div>`;
+}
+
+function addInvoiceLine(d={}){document.getElementById('invoiceLines').insertAdjacentHTML('beforeend',lineRow('inv',d));recalcInvoice()}
+function addEstimateLine(d={}){document.getElementById('estimateLines').insertAdjacentHTML('beforeend',lineRow('est',d));recalcEstimate()}
+
+function calcLines(containerId){
+  let subtotal=0,items=[];
+  document.querySelectorAll(`#${containerId} .line-row`).forEach(r=>{
+    const desc=r.querySelector('.desc').value.trim(),qty=Number(r.querySelector('.qty').value)||0,rate=Number(r.querySelector('.rate').value)||0;
+    const amount=qty*rate; subtotal+=amount; r.querySelector('.amt').value=money(amount);
+    items.push({desc,qty,rate,amount});
+  });
+  return {subtotal,items};
+}
+
+
+function newInvoice(){invoiceDiscount=0;
+  ['invCustomer','invPhone','invEmail','invAddress','invNotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('invNumber').value=uid('INV');
+  document.getElementById('invDate').value=new Date().toISOString().slice(0,10);
+  document.getElementById('invTax').value=0;
+  document.getElementById('invoiceLines').innerHTML='';addInvoiceLine({desc:'Service Call',qty:1,rate:0});
+  document.getElementById('invoiceStatus').textContent='';
+}
+function newEstimate(){estimateDiscount=0;
+  ['estCustomer','estPhone','estEmail','estAddress','estNotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('estNumber').value=uid('EST');
+  const today=new Date();document.getElementById('estDate').value=today.toISOString().slice(0,10);
+  const valid=new Date(today.getTime()+30*86400000);document.getElementById('estValid').value=valid.toISOString().slice(0,10);
+  document.getElementById('estTax').value=0;
+  document.getElementById('estimateLines').innerHTML='';addEstimateLine({desc:'HVAC Service',qty:1,rate:0});
+  document.getElementById('estimateStatus').textContent='';
+}
+
+function saveInvoice(){
+  const lines=calcLines('invoiceLines'),tax=Number(document.getElementById('invTax').value)||0,total=lines.subtotal*(1+tax/100);
+  const obj={number:document.getElementById('invNumber').value||uid('INV'),date:document.getElementById('invDate').value,customer:document.getElementById('invCustomer').value,phone:document.getElementById('invPhone').value,email:document.getElementById('invEmail').value,address:document.getElementById('invAddress').value,notes:document.getElementById('invNotes').value,tax,discount:invoiceDiscount,subtotal:lines.subtotal,total,items:lines.items};
+  const arr=JSON.parse(localStorage.getItem('hvac_invoices')||'[]');arr.unshift(obj);localStorage.setItem('hvac_invoices',JSON.stringify(arr.slice(0,50)));
+  document.getElementById('invoiceStatus').textContent='Invoice saved on this device.';renderInvoices();
+}
+function saveEstimate(){
+  const lines=calcLines('estimateLines'),tax=Number(document.getElementById('estTax').value)||0,total=lines.subtotal*(1+tax/100);
+  const obj={number:document.getElementById('estNumber').value||uid('EST'),date:document.getElementById('estDate').value,valid:document.getElementById('estValid').value,customer:document.getElementById('estCustomer').value,phone:document.getElementById('estPhone').value,email:document.getElementById('estEmail').value,address:document.getElementById('estAddress').value,notes:document.getElementById('estNotes').value,tax,discount:estimateDiscount,subtotal:lines.subtotal,total,items:lines.items};
+  const arr=JSON.parse(localStorage.getItem('hvac_estimates')||'[]');arr.unshift(obj);localStorage.setItem('hvac_estimates',JSON.stringify(arr.slice(0,50)));
+  document.getElementById('estimateStatus').textContent='Estimate saved on this device.';renderEstimates();
+}
+
+function renderInvoices(){
+  const arr=JSON.parse(localStorage.getItem('hvac_invoices')||'[]'),box=document.getElementById('savedInvoices');
+  if(!box)return; box.innerHTML=arr.length?arr.map(x=>`<div class="saved-card"><b>${x.number}</b><span>${x.customer||'Customer'} • ${x.date||''}</span><div class="total-line"><span>Total</span><strong>${money(x.total)}</strong></div></div>`).join(''):'<div class="muted">No saved invoices yet.</div>';
+}
+function renderEstimates(){
+  const arr=JSON.parse(localStorage.getItem('hvac_estimates')||'[]'),box=document.getElementById('savedEstimates');
+  if(!box)return; box.innerHTML=arr.length?arr.map(x=>`<div class="saved-card"><b>${x.number}</b><span>${x.customer||'Customer'} • ${x.date||''}</span><div class="total-line"><span>Total</span><strong>${money(x.total)}</strong></div></div>`).join(''):'<div class="muted">No saved estimates yet.</div>';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  if(document.getElementById('invoiceLines')&&!document.getElementById('invoiceLines').children.length)newInvoice();
+  if(document.getElementById('estimateLines')&&!document.getElementById('estimateLines').children.length)newEstimate();
+  renderInvoices();renderEstimates();
+});
+
+
+
+let invoiceDiscount=0, estimateDiscount=0, globalDiscount=0, reviewRating=0;
+
+function markDiscountButton(btn){
+ if(!btn)return;
+ const p=btn.parentElement;
+ p.querySelectorAll('.discount-btn').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+function setInvoiceDiscount(p,btn){invoiceDiscount=Number(p)||0;markDiscountButton(btn);recalcInvoice()}
+function setEstimateDiscount(p,btn){estimateDiscount=Number(p)||0;markDiscountButton(btn);recalcEstimate()}
+function chooseGlobalDiscount(p,btn){
+ globalDiscount=Number(p)||0;markDiscountButton(btn);
+ const s=document.getElementById('globalDiscountStatus');if(s)s.textContent=globalDiscount+'% discount selected.';
+}
+function applyGlobalToInvoice(){invoiceDiscount=globalDiscount;go('invoices');recalcInvoice()}
+function applyGlobalToEstimate(){estimateDiscount=globalDiscount;go('estimates');recalcEstimate()}
+
+function recalcInvoice(){
+ const x=calcLines('invoiceLines'),disc=x.subtotal*(invoiceDiscount/100),after=x.subtotal-disc,tax=Number(document.getElementById('invTax').value)||0,total=after*(1+tax/100);
+ document.getElementById('invSubtotal').textContent=money(x.subtotal);
+ const d=document.getElementById('invDiscountAmount');if(d)d.textContent='-'+money(disc);
+ document.getElementById('invTotal').textContent=money(total);
+}
+function recalcEstimate(){
+ const x=calcLines('estimateLines'),disc=x.subtotal*(estimateDiscount/100),after=x.subtotal-disc,tax=Number(document.getElementById('estTax').value)||0,total=after*(1+tax/100);
+ document.getElementById('estSubtotal').textContent=money(x.subtotal);
+ const d=document.getElementById('estDiscountAmount');if(d)d.textContent='-'+money(disc);
+ document.getElementById('estTotal').textContent=money(total);
+}
+
+function setReviewStars(n){
+ reviewRating=n;
+ document.querySelectorAll('#reviewStars .review-star').forEach((s,i)=>s.classList.toggle('on',i<n));
+}
+function submitAppReview(){
+ const status=document.getElementById('reviewStatus');
+ if(!reviewRating){status.textContent='Please choose 1 to 5 stars.';return}
+ const text=document.getElementById('reviewText').value.trim();
+ const name=document.getElementById('reviewName').value.trim()||'Customer';
+ const reviews=JSON.parse(localStorage.getItem('hvac_app_reviews')||'[]');
+ reviews.unshift({name,rating:reviewRating,text,date:new Date().toISOString().slice(0,10)});
+ localStorage.setItem('hvac_app_reviews',JSON.stringify(reviews.slice(0,100)));
+ status.textContent='Thank you. Your review was saved.';
+ document.getElementById('reviewText').value='';
+ setReviewStars(0);renderAppReviews();
+}
+function renderAppReviews(){
+ const reviews=JSON.parse(localStorage.getItem('hvac_app_reviews')||'[]');
+ const avg=document.getElementById('reviewAverage'),list=document.getElementById('reviewList');
+ if(!avg||!list)return;
+ if(!reviews.length){avg.textContent='No reviews yet.';list.innerHTML='';return}
+ const n=reviews.reduce((a,r)=>a+Number(r.rating||0),0)/reviews.length;
+ avg.innerHTML=`<span style="color:#ffc107">★</span> ${n.toFixed(1)} / 5 • ${reviews.length} review${reviews.length===1?'':'s'}`;
+ list.innerHTML=reviews.slice(0,10).map(r=>`<div class="review-card"><b>${r.name}</b><div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div><div>${r.text||''}</div><small class="muted">${r.date}</small></div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded',renderAppReviews);
+
+
+
+function openCategoryMenu(){
+  const m=document.getElementById('categoryMenu'); if(!m)return;
+  document.getElementById('categoryMain').style.display='block';
+  document.getElementById('unitsSub').classList.remove('open');
+  m.classList.add('open');
+}
+function closeCategoryMenu(){document.getElementById('categoryMenu')?.classList.remove('open')}
+function openUnitsSub(){
+  document.getElementById('categoryMain').style.display='none';
+  document.getElementById('unitsSub').classList.add('open');
+}
+function closeUnitsSub(){
+  document.getElementById('unitsSub').classList.remove('open');
+  document.getElementById('categoryMain').style.display='block';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCategoryMenu()});
+let catTouchStartX=null;
+document.addEventListener('touchstart',e=>{catTouchStartX=e.touches?.[0]?.clientX??null},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(catTouchStartX==null)return;
+  const end=e.changedTouches?.[0]?.clientX??catTouchStartX;
+  const dx=end-catTouchStartX;
+  if(dx>90 && catTouchStartX<60) openCategoryMenu();
+  catTouchStartX=null;
+},{passive:true});
+
+
+
+async function submitCustomerServiceRequest(){
+ const required=['reqName','reqPhone','reqEmail','reqAddress','reqCity','reqState','reqZip','reqCountry','reqDescription'];
+ const missing=required.filter(id=>!document.getElementById(id)?.value.trim());
+ const status=document.getElementById('reqStatus');
+ if(missing.length){status.textContent='Please complete all required fields.';return}
+ const g=id=>document.getElementById(id)?.value||'';
+ const req={id:'SR-'+Date.now().toString(36).toUpperCase(),created:new Date().toISOString(),name:g('reqName'),phone:g('reqPhone'),email:g('reqEmail'),address:g('reqAddress'),city:g('reqCity'),state:g('reqState'),zip:g('reqZip'),country:g('reqCountry'),system:g('reqSystem'),brand:g('reqBrand'),model:g('reqModel'),age:g('reqAge'),service:g('reqType'),description:g('reqDescription'),preferredDate:g('reqDate'),preferredTime:g('reqTime'),notes:g('reqNotes'),appServiceDiscountPercent:20,partsExcluded:true};
+ // Always keep a local backup for the customer device.
+ const arr=JSON.parse(localStorage.getItem('hvac_service_requests')||'[]');arr.unshift(req);localStorage.setItem('hvac_service_requests',JSON.stringify(arr.slice(0,100)));
+ status.textContent='Submitting your request securely…';
+ try{
+   const r=await fetch('/.netlify/functions/lead-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lead:req})});
+   const data=await r.json();
+   if(!r.ok||!data.ok) throw new Error(data.error||'Unable to submit lead');
+   localStorage.setItem('hvac_last_lead_token',data.token);
+   status.textContent='Request submitted securely.';
+   go('requestSubmitted');
+ }catch(e){
+   status.textContent='Secure lead marketplace setup needed: '+e.message;
+ }
+}
+
+
+
+let currentLeadToken=null;
+
+function latestServiceRequest(){
+  const arr=JSON.parse(localStorage.getItem('hvac_service_requests')||'[]');
+  return arr[0]||null;
+}
+
+async function createLeadShareLink(){
+  const status=document.getElementById('leadShareStatus');
+  const req=latestServiceRequest();
+  if(!req){status.textContent='No service request is available to share.';return}
+  status.textContent='Creating secure link…';
+  try{
+    const r=await fetch('/.netlify/functions/lead-create-share',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lead:req})
+    });
+    const data=await r.json();
+    if(!r.ok||!data.ok)throw new Error(data.error||'Unable to create secure lead link');
+    document.getElementById('leadShareUrl').textContent=data.url;
+    document.getElementById('leadShareResult').style.display='block';
+    status.textContent='Secure lead link created.';
+  }catch(e){status.textContent='Lead-link setup needed: '+e.message}
+}
+
+async function copyLeadShareLink(){
+  const t=document.getElementById('leadShareUrl')?.textContent||'';
+  if(!t)return;
+  try{await navigator.clipboard.writeText(t)}catch{prompt('Copy this link:',t)}
+}
+
+async function loadPublicLead(token){
+  currentLeadToken=token;
+  go('leadPublic');
+  const box=document.getElementById('leadPublicSummary');
+  box.innerHTML='<div class="card">Loading lead preview…</div>';
+  try{
+    const r=await fetch('/.netlify/functions/lead-public',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})
+    });
+    const data=await r.json();
+    if(!r.ok||!data.ok)throw new Error(data.error||'Unable to load lead');
+    const s=data.summary;
+    box.innerHTML=`
+      <div class="card"><b>Service</b><p>${s.service||'HVAC Service'}</p></div>
+      <div class="card"><b>System</b><p>${s.system||'Not specified'}</p></div>
+      <div class="card"><b>Area</b><p>${s.city||''}${s.state?', '+s.state:''}${s.country?', '+s.country:''}</p></div>
+      <div class="card"><b>Preferred Time</b><p>${s.preferredDate||'Flexible'} ${s.preferredTime||''}</p></div>
+      <div class="card"><b>Problem Summary</b><p>${s.description||'HVAC service request'}</p></div>
+      <div class="card"><b>Lead Access</b><p>Full customer details require a verified $29.99 lead purchase.</p></div>`;
+  }catch(e){box.innerHTML=`<div class="dispatch-box">${e.message}</div>`}
+}
+
+async function startLeadCheckout(){
+  const s=document.getElementById('leadCheckoutStatus');s.textContent='Opening secure checkout…';
+  try{
+    const r=await fetch('/.netlify/functions/lead-checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:currentLeadToken})
+    });
+    const data=await r.json();
+    if(!r.ok||!data.ok)throw new Error(data.error||'Unable to start checkout');
+    location.href=data.checkoutUrl;
+  }catch(e){s.textContent='Payment setup needed: '+e.message}
+}
+
+async function verifyLeadPayment(){
+  const s=document.getElementById('leadVerifyStatus');
+  const orderNumber=document.getElementById('leadOrderNumber').value.trim();
+  const email=document.getElementById('leadBuyerEmail').value.trim();
+  if(!orderNumber||!email){s.textContent='Enter the Shopify order number and checkout email.';return}
+  s.textContent='Verifying payment…';
+  try{
+    const r=await fetch('/.netlify/functions/lead-verify-payment',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token:currentLeadToken,orderNumber,email})
+    });
+    const data=await r.json();
+    if(!r.ok||!data.ok)throw new Error(data.error||'Payment could not be verified');
+    const c=document.getElementById('leadIssuedCode');
+    c.textContent=data.code;c.style.display='block';
+    document.getElementById('leadUnlockCode').value=data.code;
+    s.textContent='Payment verified. This code unlocks only this lead.';
+  }catch(e){s.textContent=e.message}
+}
+
+async function unlockLead(){
+  const s=document.getElementById('leadUnlockStatus');
+  const code=document.getElementById('leadUnlockCode').value.trim();
+  if(!code){s.textContent='Enter your unlock code.';return}
+  s.textContent='Unlocking…';
+  try{
+    const r=await fetch('/.netlify/functions/lead-unlock',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token:currentLeadToken,code})
+    });
+    const data=await r.json();
+    if(!r.ok||!data.ok)throw new Error(data.error||'Invalid unlock code');
+    const d=data.lead,box=document.getElementById('leadPrivateDetails');
+    box.innerHTML=`<h3>🔓 Customer Details Unlocked</h3>
+      <p><b>Name:</b> ${d.name||''}</p>
+      <p><b>Phone:</b> ${d.phone||''}</p>
+      <p><b>Email:</b> ${d.email||''}</p>
+      <p><b>Address:</b> ${d.address||''}, ${d.city||''}, ${d.state||''} ${d.zip||''}, ${d.country||''}</p>
+      <p><b>System:</b> ${d.system||''} ${d.brand||''} ${d.model||''}</p>
+      <p><b>Service:</b> ${d.service||''}</p>
+      <p><b>Description:</b> ${d.description||''}</p>
+      <p><b>Preferred:</b> ${d.preferredDate||''} ${d.preferredTime||''}</p>
+      <p><b>Notes:</b> ${d.notes||''}</p>`;
+    box.style.display='block';s.textContent='Lead unlocked successfully.';
+  }catch(e){s.textContent=e.message}
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const u=new URL(location.href),token=u.searchParams.get('lead');
+  if(token){
+    document.querySelectorAll('main').forEach(m=>m.classList.add('hidden'));
+    loadPublicLead(token);
+  }
+});
+
+
+
+let marketplaceLeadToken=null;
+
+async function loadLeadMarketplace(){
+  const list=document.getElementById('leadMarketplaceList'),status=document.getElementById('leadMarketplaceStatus');
+  if(!list)return;
+  status.textContent='Loading available leads…'; list.innerHTML='';
+  try{
+    const r=await fetch('/.netlify/functions/lead-marketplace');
+    const data=await r.json();
+    if(!r.ok||!data.ok)throw new Error(data.error||'Unable to load leads');
+    const available=data.leads.filter(x=>(Number(x.purchaseCount)||0)<3);
+    status.textContent=available.length?`${available.length} lead(s) available. Only for HVAC companies or technicians.`:'No leads are available right now.';
+    const badge=document.getElementById('availableLeadCountBadge'); if(badge)badge.textContent=available.length; const mc=document.getElementById('marketplaceCount'); if(mc)mc.textContent=`(${available.length} available)`;
+    list.innerHTML=data.leads.map(x=>{
+      const sold=(Number(x.purchaseCount)||0)>=3;
+      return `
+      <div class="market-lead ${sold?'sold-out':''}">
+        <div class="market-lead-top"><div><b>${x.service||'HVAC Service'}</b><div class="muted">${x.city||''}${x.state?', '+x.state:''}</div></div><span class="market-badge">🔒 Private details locked</span></div>
+        <p><b>System:</b> ${x.system||'Not specified'}</p>
+        <p><b>Problem:</b> ${x.description||'Service requested'}</p>
+        <p><b>Preferred:</b> ${x.preferredDate||'Flexible'} ${x.preferredTime||''}</p>
+        <div class="lead-purchase-count">${sold?'Unavailable — purchased by 3 companies':`${Number(x.purchaseCount)||0} of 3 company accesses used`}</div>
+        <div class="market-price">${sold?'SOLD OUT':'$29.99'}</div>
+        ${sold?'<button class="action" disabled>🔒 No Longer Available</button>':`<button class="primary action" onclick="unlockMarketplaceLead('${x.token}')">🔒 Unlock Lead — $29.99</button>`}
+        <div id="market-${x.id}" class="muted"></div>
+      </div>`}).join('');
+  }catch(e){status.textContent=e.message}
+}
+
+async function unlockMarketplaceLead(token){
+  marketplaceLeadToken=token;
+  const leadId=await marketplaceTokenId(token);
+  const s=document.getElementById('market-'+leadId);
+  if(s)s.textContent='Preparing secure Shopify checkout…';
+  try{
+    const r=await fetch('/.netlify/functions/lead-checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,returnTo:location.origin+'/?lead_paid=1'})
+    });
+    const data=await r.json();
+    if(!r.ok||!data.ok)throw new Error(data.error||'Unable to start checkout');
+    sessionStorage.setItem('hvac_pending_lead_token',token);
+    location.href=data.checkoutUrl;
+  }catch(e){if(s)s.textContent=e.message}
+}
+
+async function marketplaceTokenId(token){
+  try{
+    const r=await fetch('/.netlify/functions/lead-public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
+    const d=await r.json();return d.id||'unknown';
+  }catch{return 'unknown'}
+}
+
+async function completeLeadReturn(){
+  const u=new URL(location.href);
+  if(u.searchParams.get('lead_paid')!=='1')return;
+  const token=sessionStorage.getItem('hvac_pending_lead_token');
+  go('leadMarketplace');
+  await loadLeadMarketplace();
+  const status=document.getElementById('leadMarketplaceStatus');
+  if(!token){status.textContent='Checkout returned. Use payment verification to finish unlocking the lead.';return}
+  status.textContent='Payment completed. Verifying your lead purchase…';
+  // Shopify checkout return does not expose a trusted order ID to the browser.
+  // Keep verification secure: technician enters order number/email, then details unlock in-app.
+  marketplaceLeadToken=token;
+  status.innerHTML='Payment completed. For security, verify the Shopify order below to unlock this lead inside the app.<div class="unlock-form" style="margin-top:10px"><input id="marketOrderNumber" placeholder="Shopify order number"><input id="marketBuyerEmail" type="email" placeholder="Checkout email"><button class="primary" onclick="verifyMarketplacePurchase()">Verify & Unlock</button><div id="marketVerifyStatus" class="muted"></div></div>';
+  history.replaceState({},'',location.pathname);
+}
+
+async function verifyMarketplacePurchase(){
+  const s=document.getElementById('marketVerifyStatus');
+  const orderNumber=document.getElementById('marketOrderNumber').value.trim();
+  const email=document.getElementById('marketBuyerEmail').value.trim();
+  if(!orderNumber||!email){s.textContent='Enter the Shopify order number and checkout email.';return}
+  s.textContent='Verifying payment…';
+  try{
+    const r=await fetch('/.netlify/functions/lead-verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:marketplaceLeadToken,orderNumber,email})});
+    const data=await r.json();
+    if(!r.ok||!data.ok)throw new Error(data.error||'Payment verification failed');
+    localStorage.setItem('hvac_unlocked_'+await marketplaceTokenId(marketplaceLeadToken),data.code);
+    await showUnlockedMarketplaceLead(marketplaceLeadToken,data.code);
+    sessionStorage.removeItem('hvac_pending_lead_token');
+    s.textContent='Payment verified. Customer details unlocked inside HVAC Doctor AI.';
+  }catch(e){s.textContent=e.message}
+}
+
+async function showUnlockedMarketplaceLead(token,code){
+  const r=await fetch('/.netlify/functions/lead-unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,code})});
+  const data=await r.json(); if(!r.ok||!data.ok)throw new Error(data.error||'Unable to unlock lead');
+  const d=data.lead,id=d.id;
+  const card=document.getElementById('market-'+id)?.closest('.market-lead');
+  if(!card)return;
+  card.querySelector('.market-badge').textContent='🔓 Lead Unlocked';
+  card.querySelector('.action')?.remove();
+  card.insertAdjacentHTML('beforeend',`<div class="unlocked-lead">
+    <h3>Customer Information</h3>
+    <p><b>Name:</b> ${d.name||''}</p><p><b>Phone:</b> ${d.phone||''}</p><p><b>Email:</b> ${d.email||''}</p>
+    <p><b>Address:</b> ${d.address||''}, ${d.city||''}, ${d.state||''} ${d.zip||''}</p>
+    <p><b>Notes:</b> ${d.notes||''}</p></div>`);
+}
+
+document.addEventListener('DOMContentLoaded',completeLeadReturn);
+
+
+
+function activateTechnicianAccess(){
+  const company=document.getElementById('techCompany')?.value.trim();
+  const email=document.getElementById('techEmail')?.value.trim();
+  const phone=document.getElementById('techPhone')?.value.trim();
+  const license=document.getElementById('techLicense')?.value.trim();
+  const confirmed=document.getElementById('techConfirm')?.checked;
+  const s=document.getElementById('techAccessStatus');
+  if(!company||!email||!phone||!confirmed){
+    if(s)s.textContent='Complete company/technician name, business email, phone, and confirm technician status.';
+    return;
+  }
+  localStorage.setItem('hvac_technician_profile',JSON.stringify({company,email,phone,license,confirmed:true,activatedAt:new Date().toISOString()}));
+  renderTechnicianAccess();
+}
+function clearTechnicianAccess(){
+  localStorage.removeItem('hvac_technician_profile');
+  renderTechnicianAccess();
+}
+function renderTechnicianAccess(){
+  let profile=null;
+  try{profile=JSON.parse(localStorage.getItem('hvac_technician_profile')||'null')}catch{}
+  const gate=document.getElementById('technicianGate'),verified=document.getElementById('technicianVerified'),actions=document.getElementById('technicianLeadActions');
+  if(!gate||!verified||!actions)return;
+  if(profile?.confirmed){
+    gate.style.display='none';verified.style.display='block';actions.style.display='block';
+    const n=document.getElementById('techVerifiedName');if(n)n.textContent=profile.company+(profile.license?' • License/Reg. '+profile.license:'');
+  }else{
+    gate.style.display='block';verified.style.display='none';actions.style.display='none';
+  }
+}
+
+async function refreshAvailableLeadCount(){
+  const badge=document.getElementById('availableLeadCountBadge');
+  if(!badge)return;
+  try{
+    const r=await fetch('/.netlify/functions/lead-marketplace');
+    const d=await r.json();
+    if(d.ok) badge.textContent=(d.leads||[]).filter(x=>(Number(x.purchaseCount)||0)<3).length;
+  }catch{}
+}
+function openTechnicianLeads(){
+  let profile=null;
+  try{profile=JSON.parse(localStorage.getItem('hvac_technician_profile')||'null')}catch{}
+  if(!profile?.confirmed){go('technician');renderTechnicianAccess();return}
+  go('leadMarketplace');
+  window.scrollTo(0,0);
+  setTimeout(()=>{window.scrollTo(0,0);document.getElementById('leadMarketplaceTop')?.scrollIntoView({block:'start'})},50);
+  loadLeadMarketplace();
+}
+
+function getLatestRequestForFallback(){
+  try{return JSON.parse(localStorage.getItem('hvac_service_requests')||'[]')[0]||null}catch{return null}
+}
+function updateFallback24h(){
+  const timer=document.getElementById('fallbackCountdown'),btn=document.getElementById('fallbackCompanyBtn');
+  if(!timer||!btn)return;
+  const req=getLatestRequestForFallback();
+  if(!req?.created){timer.textContent='24-hour backup becomes available after a submitted request.';btn.disabled=true;return}
+  const unlockAt=new Date(req.created).getTime()+24*60*60*1000;
+  const diff=unlockAt-Date.now();
+  if(diff<=0){
+    timer.textContent='Backup search is now available.';
+    btn.disabled=false;
+    return;
+  }
+  const hrs=Math.floor(diff/3600000),mins=Math.floor((diff%3600000)/60000);
+  timer.textContent=`Available in ${hrs}h ${mins}m if you still need help.`;
+  btn.disabled=true;
+}
+function openFallbackCompanySearch(){
+  const req=getLatestRequestForFallback();
+  if(req?.created && Date.now()<new Date(req.created).getTime()+24*60*60*1000)return;
+  go('requestTech');
+  setTimeout(()=>window.scrollTo(0,0),30);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderTechnicianAccess();
+  refreshAvailableLeadCount();
+  updateFallback24h();
+  setInterval(updateFallback24h,60000);
+});
+
+
+
+function hpData(){
+  try{return JSON.parse(localStorage.getItem('hvac_health_passport')||'{}')}catch{return {}}
+}
+function saveHealthPassport(){
+  const g=id=>document.getElementById(id)?.value.trim()||'';
+  const d=hpData();
+  Object.assign(d,{name:g('hpName'),type:g('hpType'),brand:g('hpBrand'),model:g('hpModel'),serial:g('hpSerial'),year:g('hpYear'),capacity:g('hpCapacity'),location:g('hpLocation'),notes:g('hpNotes'),updatedAt:new Date().toISOString()});
+  if(!Array.isArray(d.history))d.history=[];
+  localStorage.setItem('hvac_health_passport',JSON.stringify(d));
+  const s=document.getElementById('hpSaveStatus');if(s)s.textContent='Equipment information saved.';
+  renderHealthPassport();
+}
+function passportScore(d){
+  let score=85, reasons=[];
+  const year=parseInt(d.year,10);
+  if(year){
+    const age=new Date().getFullYear()-year;
+    if(age>=15){score-=25;reasons.push('System age is 15+ years.')}
+    else if(age>=10){score-=15;reasons.push('System age is 10+ years.')}
+    else if(age>=6){score-=6;reasons.push('System is entering mid-life range.')}
+  }
+  const hist=Array.isArray(d.history)?d.history:[];
+  const recentRepairs=hist.filter(x=>x.kind==='Repair' && Date.now()-new Date(x.date).getTime()<365*86400000).length;
+  if(recentRepairs>=3){score-=18;reasons.push('Multiple repairs recorded in the last year.')}
+  else if(recentRepairs>=1){score-=5*recentRepairs;reasons.push('Recent repair history is being monitored.')}
+  const recentMaint=hist.some(x=>x.kind==='Maintenance' && Date.now()-new Date(x.date).getTime()<365*86400000);
+  if(recentMaint){score+=8;reasons.push('Recent maintenance recorded.')}
+  score=Math.max(25,Math.min(98,score));
+  return {score,reasons};
+}
+function renderHealthPassport(){
+  const d=hpData(), set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v||''};
+  set('hpName',d.name);set('hpType',d.type||'Central AC');set('hpBrand',d.brand);set('hpModel',d.model);set('hpSerial',d.serial);set('hpYear',d.year);set('hpCapacity',d.capacity);set('hpLocation',d.location);set('hpNotes',d.notes);
+  const sh=document.getElementById('hpShare');if(sh)sh.checked=!!d.shareWithTechnician;
+  const sc=passportScore(d), score=document.getElementById('hpScore'),label=document.getElementById('hpScoreLabel');
+  if(score)score.textContent=d.name||d.brand?sc.score:'—';
+  if(label)label.textContent=!(d.name||d.brand)?'Add equipment information':sc.score>=85?'Good':sc.score>=70?'Monitor':'Needs Attention';
+  const rows=document.getElementById('hpHealthRows');
+  if(rows)rows.innerHTML=`
+    <div class="health-row"><span>Equipment profile</span><b>${d.brand||d.model?'🟢 Saved':'🟡 Incomplete'}</b></div>
+    <div class="health-row"><span>Service history</span><b>${(d.history||[]).length?'🟢 '+d.history.length+' record(s)':'🟡 No records yet'}</b></div>
+    <div class="health-row"><span>Preventive maintenance</span><b>${(d.history||[]).some(x=>x.kind==='Maintenance')?'🟢 Recorded':'🟡 Add maintenance history'}</b></div>`;
+  const rec=document.getElementById('hpRecommendation');
+  if(rec)rec.innerHTML='<b>AI Health Recommendation</b><p>'+(sc.reasons.length?sc.reasons.join(' ')+' Continue normal technician inspection and maintenance based on manufacturer guidance.':'Add equipment age and service records to improve the health estimate.')+'</p>';
+  const hist=document.getElementById('hpHistory');
+  if(hist){
+    const arr=Array.isArray(d.history)?d.history:[];
+    hist.innerHTML=arr.length?arr.map(x=>`<div class="history-item"><b>${x.kind} • ${x.date}</b><div>${x.title}</div><div class="muted">${x.notes||''}</div></div>`).join(''):'<p class="muted">No service records yet.</p>';
+  }
+}
+function addPassportHistory(){
+  const kind=prompt('Record type: Maintenance, Repair, Diagnosis, or Part');
+  if(!kind)return;
+  const title=prompt('What was done or diagnosed?');if(!title)return;
+  const date=prompt('Date (YYYY-MM-DD)',new Date().toISOString().slice(0,10))||new Date().toISOString().slice(0,10);
+  const notes=prompt('Notes (optional)')||'';
+  const d=hpData();if(!Array.isArray(d.history))d.history=[];
+  d.history.unshift({kind:kind.trim(),title:title.trim(),date,notes});
+  localStorage.setItem('hvac_health_passport',JSON.stringify(d));renderHealthPassport();
+}
+function savePassportShare(){
+  const d=hpData();d.shareWithTechnician=!!document.getElementById('hpShare')?.checked;
+  localStorage.setItem('hvac_health_passport',JSON.stringify(d));
+}
+
+
+
+function savePassportVault(){
+  const pin=document.getElementById('hpPin')?.value.trim()||'',pin2=document.getElementById('hpPin2')?.value.trim()||'';
+  const company=document.getElementById('hpCompany')?.value.trim()||'',code=document.getElementById('hpCompanyCode')?.value.trim()||'';
+  const s=document.getElementById('hpVaultStatus');
+  if(!/^\d{4,8}$/.test(pin)){s.textContent='PIN must be 4–8 digits.';return}
+  if(pin!==pin2){s.textContent='PINs do not match.';return}
+  if(!company||!code){s.textContent='Enter the designated company and company access code.';return}
+  localStorage.setItem('hvac_passport_vault',JSON.stringify({pinHash:btoa(pin),company,companyCode:code,updatedAt:new Date().toISOString()}));
+  s.textContent='Private Passport access saved on this device.';
+}
+
+const MARKET_BASE={
+ 'Diagnostic / Service Call':[89,149,229],
+ 'Maintenance / Tune-Up':[79,129,199],
+ 'Capacitor Replacement':[175,275,425],
+ 'Contactor Replacement':[225,325,475],
+ 'Thermostat Replacement':[180,350,650],
+ 'Blower Motor Repair':[450,850,1450],
+ 'Condenser Fan Motor':[425,775,1250],
+ 'Drain / Water Leak Service':[175,325,650],
+ 'Mini Split Installation':[2800,4500,7500],
+ 'Central AC Replacement':[5500,8500,14000],
+ 'Heat Pump Replacement':[6500,9500,16000]
+};
+function renderMarketEstimate(){
+ const s=document.getElementById('meService');if(!s)return;
+ let [lo,mid,hi]=MARKET_BASE[s.value]||[100,200,400];
+ const prop=document.getElementById('meProperty')?.value, size=document.getElementById('meSize')?.value, urg=document.getElementById('meUrgency')?.value;
+ let factor=1;
+ if(prop==='Commercial')factor*=1.35;
+ if(size?.startsWith('Small'))factor*=.9;
+ if(size?.startsWith('Large'))factor*=1.2;
+ if(urg==='Same Day')factor*=1.15;
+ if(urg==='After Hours / Emergency')factor*=1.35;
+ lo=Math.round(lo*factor);mid=Math.round(mid*factor);hi=Math.round(hi*factor);
+ document.getElementById('meRange').textContent=`$${lo.toLocaleString()} – $${hi.toLocaleString()}`;
+ document.getElementById('meLow').textContent='$'+lo.toLocaleString();
+ document.getElementById('meMid').textContent='$'+mid.toLocaleString();
+ document.getElementById('meHigh').textContent='$'+hi.toLocaleString();
+ document.getElementById('meExplanation').textContent=`Informational benchmark for ${s.value}. Use Compare Nearby HVAC Companies to locate real providers in your area.`;
+}
+
+const VISUAL_AI={
+ capacitor:{title:'Dual Run Capacitor',img:'visual-capacitor.svg',what:'Stores and releases electrical energy to help the compressor and condenser fan motors start and run correctly.',buy:'Match capacitance (µF) exactly to the equipment requirement. The replacement voltage rating must be equal to or higher than the specified rating. Physical dimensions and terminal layout also matter.',symptoms:'Possible symptoms can include humming, hard starting, fan/compressor not starting, or intermittent operation. Those symptoms can also have other causes.',safety:'Capacitors can retain dangerous electrical charge. Customer mode should not guide a user to open an energized panel or touch capacitor terminals.'},
+ contactor:{title:'HVAC Contactor',img:'visual-contactor.svg',what:'An electrically controlled switch that connects line voltage to the outdoor unit when the thermostat/control system calls for operation.',buy:'Compatibility depends on coil voltage, pole configuration, amperage rating, terminal arrangement and equipment application.',symptoms:'Pitted/burned contacts, buzzing, failure to pull in, or intermittent operation may be associated with contactor issues, but electrical diagnosis is required.',safety:'Line voltage is present in this area. Diagnosis/replacement should be performed by a qualified technician.'},
+ condenser:{title:'Outdoor Condenser',img:'visual-condenser.svg',what:'Rejects heat outdoors during cooling. Typical major components include condenser coil, fan motor, compressor, capacitor, contactor and controls.',buy:'Complete unit replacement requires matching capacity, refrigerant system design, efficiency, electrical requirements and indoor equipment compatibility.',symptoms:'No cooling, high head pressure, fan problems, compressor issues or dirty coils can affect performance.',safety:'Refrigerant and high-voltage service require qualified HVAC professionals.'},
+ airhandler:{title:'Indoor Air Handler',img:'visual-air-handler.svg',what:'Moves conditioned air through the building and commonly contains the blower, evaporator coil, filter area, drain pan and controls.',buy:'Matching considerations include airflow capacity, coil match, cabinet dimensions, voltage, heat kit options and system type.',symptoms:'Weak airflow, icing, water leaks, noise or poor temperature control can originate from several air-handler-related causes.',safety:'Do not open energized blower/electrical compartments in customer mode.'},
+ heatpump:{title:'Heat Pump',img:'visual-heat-pump.svg',what:'Moves heat in either direction, providing cooling in warm weather and heating in cool weather through a reversing refrigeration cycle.',buy:'Important factors include capacity, climate performance, efficiency ratings, refrigerant, controls and indoor equipment match.',symptoms:'Poor heating/cooling, icing, defrost problems and unusual outdoor-unit behavior require systematic diagnosis.',safety:'Refrigerant, high voltage and internal controls require trained service.'},
+ minisplit:{title:'Ductless Mini Split',img:'visual-mini-split.svg',what:'Uses one outdoor unit and one or more indoor heads to condition spaces without conventional ductwork.',buy:'Match BTU capacity, number of zones, line-set limits, electrical requirements, mounting needs and climate rating.',symptoms:'Drain leaks, communication errors, sensor faults, airflow issues or refrigerant-side problems may affect operation.',safety:'Installation and refrigerant work should be performed by qualified professionals.'}
+};
+function openVisualAI(key){
+ const d=VISUAL_AI[key];if(!d)return;
+ const box=document.getElementById('visualAIDetailContent');
+ box.innerHTML=`<div class="doc-header"><div><h2>🤖 ${d.title}</h2><p class="muted">HVAC Doctor AI visual explanation</p></div><img class="doc-logo" src="hvac-doctor-ai-logo.jpg"></div>
+ <img class="ai-detail-img" src="${d.img}" alt="${d.title}">
+ <div class="ai-facts">
+  <div class="ai-fact"><b>What it does</b><p>${d.what}</p></div>
+  <div class="ai-fact"><b>What to know before buying</b><p>${d.buy}</p></div>
+  <div class="ai-fact"><b>Common symptoms / context</b><p>${d.symptoms}</p></div>
+  <div class="ai-fact"><b>Safety</b><p>${d.safety}</p></div>
+ </div>
+ <button class="primary action" onclick="go('store')">View Related Products in MarketFlow25</button>`;
+ go('visualAIDetail');window.scrollTo(0,0);
+}
+document.addEventListener('DOMContentLoaded',renderMarketEstimate);
+
+
+
+async function createReferralCode(){
+  const s=document.getElementById('refCreateStatus');
+  const fromName=document.getElementById('refFromName')?.value.trim()||'';
+  const fromEmail=document.getElementById('refFromEmail')?.value.trim()||'';
+  const toName=document.getElementById('refToName')?.value.trim()||'';
+  const toEmail=document.getElementById('refToEmail')?.value.trim()||'';
+  if(!fromName||!fromEmail||!toName||!toEmail){s.textContent='Complete all referral fields.';return}
+  s.textContent='Creating referral code…';
+  try{
+    const r=await fetch('/.netlify/functions/referral-create',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({fromName,fromEmail,toName,toEmail})
+    });
+    const d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.error||'Unable to create referral code');
+    document.getElementById('referralCode').textContent=d.code;
+    document.getElementById('refCodeBox').style.display='block';
+    s.textContent='Referral code created successfully.';
+  }catch(e){s.textContent=e.message}
+}
+async function copyReferralCode(){
+  const code=document.getElementById('referralCode')?.textContent||'';
+  if(!code)return;
+  try{await navigator.clipboard.writeText(code)}catch{prompt('Copy referral code:',code)}
+}
+async function verifyTechnicianReferral(){
+  const s=document.getElementById('techReferralStatus');
+  const box=document.getElementById('techReferralResult');
+  const code=document.getElementById('techReferralCode')?.value.trim().toUpperCase()||'';
+  if(!code){s.textContent='Enter the customer referral code.';return}
+  s.textContent='Verifying referral code…';box.style.display='none';
+  try{
+    const r=await fetch('/.netlify/functions/referral-verify',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})
+    });
+    const d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.error||'Referral code is not valid');
+    localStorage.setItem('hvac_verified_referral',JSON.stringify({code:d.code,discountPercent:d.discountPercent,verifiedAt:new Date().toISOString()}));
+    s.textContent='Referral verified. Additional 10% eligible-service discount applied.';
+    box.style.display='block';
+  }catch(e){s.textContent=e.message;box.style.display='none'}
+}
+
+// v8.30 Service Office + eSignature workflow
+let activeSignatureDoc=null, signatureReturn='serviceOffice', sigDrawing=false, sigDirty=false;
+function latestCustomer(){const a=JSON.parse(localStorage.getItem('hvac_customer_records')||'[]');return a[0]||{};}
+function renderServiceOffice(){const d=document.getElementById('crDate');if(d&&!d.value)d.value=new Date().toISOString().slice(0,10);renderCustomerRecords();}
+function showOfficePanel(){renderServiceOffice()}
+function saveCustomerRecord(){
+ const o={id:uid('CUS'),name:crName.value.trim(),phone:crPhone.value.trim(),email:crEmail.value.trim(),address:crAddress.value.trim(),date:crDate.value,system:crSystem.value,equipment:crEquipment.value.trim(),diagnosis:crDiagnosis.value.trim(),work:crWork.value.trim(),notes:crNotes.value.trim(),createdAt:new Date().toISOString()};
+ if(!o.name){crStatus.textContent='Customer name is required.';return}
+ const a=JSON.parse(localStorage.getItem('hvac_customer_records')||'[]');a.unshift(o);localStorage.setItem('hvac_customer_records',JSON.stringify(a.slice(0,200)));crStatus.textContent='Customer record saved.';renderCustomerRecords();
+}
+function renderCustomerRecords(){
+ const b=document.getElementById('customerRecords');if(!b)return;const a=JSON.parse(localStorage.getItem('hvac_customer_records')||'[]');
+ b.innerHTML=a.length?a.map(x=>`<div class="saved-card"><b>${x.name}</b><span>${x.date||''} • ${x.system||''} • ${x.equipment||''}</span><div class="service-log-item"><b>Diagnosis:</b> ${x.diagnosis||'Not entered'}<br><b>Work:</b> ${x.work||'Not entered'}</div><button onclick="loadCustomerRecord('${x.id}')">Open</button></div>`).join(''):'<div class="muted">No customer records yet.</div>';
+}
+function loadCustomerRecord(id){const a=JSON.parse(localStorage.getItem('hvac_customer_records')||'[]'),x=a.find(v=>v.id===id);if(!x)return;crName.value=x.name||'';crPhone.value=x.phone||'';crEmail.value=x.email||'';crAddress.value=x.address||'';crDate.value=x.date||'';crSystem.value=x.system||'Central / Split';crEquipment.value=x.equipment||'';crDiagnosis.value=x.diagnosis||'';crWork.value=x.work||'';crNotes.value=x.notes||'';window.scrollTo({top:0,behavior:'smooth'});}
+function initEstimateFromCustomer(){newEstimate();const x=latestCustomer();if(!x.name)return;estCustomer.value=x.name||'';estPhone.value=x.phone||'';estEmail.value=x.email||'';estAddress.value=x.address||'';estNotes.value=[x.diagnosis?`Diagnosis: ${x.diagnosis}`:'',x.work?`Recommended/recorded work: ${x.work}`:''].filter(Boolean).join('\n');}
+function initInvoiceFromCustomer(){newInvoice();const x=latestCustomer();if(!x.name)return;invCustomer.value=x.name||'';invPhone.value=x.phone||'';invEmail.value=x.email||'';invAddress.value=x.address||'';invNotes.value=[x.diagnosis?`Diagnosis: ${x.diagnosis}`:'',x.work?`Work completed: ${x.work}`:''].filter(Boolean).join('\n');}
+function currentEstimateObject(){const l=calcLines('estimateLines'),tax=Number(estTax.value)||0,disc=l.subtotal*(estimateDiscount/100),total=(l.subtotal-disc)*(1+tax/100);return {number:estNumber.value||uid('EST'),date:estDate.value,valid:estValid.value,customer:estCustomer.value,phone:estPhone.value,email:estEmail.value,address:estAddress.value,notes:estNotes.value,tax,discount:estimateDiscount,subtotal:l.subtotal,total,items:l.items};}
+function currentInvoiceObject(){const l=calcLines('invoiceLines'),tax=Number(invTax.value)||0,disc=l.subtotal*(invoiceDiscount/100),total=(l.subtotal-disc)*(1+tax/100);return {number:invNumber.value||uid('INV'),date:invDate.value,customer:invCustomer.value,phone:invPhone.value,email:invEmail.value,address:invAddress.value,notes:invNotes.value,tax,discount:invoiceDiscount,subtotal:l.subtotal,total,items:l.items};}
+function prepareSignature(kind){activeSignatureDoc={kind,data:kind==='estimate'?currentEstimateObject():currentInvoiceObject()};signatureReturn=kind==='estimate'?'estimates':'invoices';go('signature');sigDocType.textContent=kind==='estimate'?'ESTIMATE APPROVAL':'INVOICE ACKNOWLEDGEMENT';sigTitle.textContent=kind==='estimate'?'Approve Estimate & Authorize Work':'Acknowledge Completed Work / Invoice';sigSummary.innerHTML=`<b>${activeSignatureDoc.data.number}</b><br>${activeSignatureDoc.data.customer||'Customer'}<br>Total: <b>${money(activeSignatureDoc.data.total)}</b><br><span class="muted">${(activeSignatureDoc.data.notes||'').replace(/</g,'&lt;')}</span>`;sigName.value=activeSignatureDoc.data.customer||'';sigConsent.checked=false;sigStatus.textContent='';setTimeout(initSignaturePad,30);}
+function signatureBack(){go(signatureReturn)}
+function initSignaturePad(){const c=document.getElementById('signaturePad');if(!c)return;const r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(300,Math.floor(r.width*dpr));c.height=Math.floor(180*dpr);const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.strokeStyle='#06131f';ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,180);sigDirty=false;const pos=e=>{const rr=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return [p.clientX-rr.left,p.clientY-rr.top]};c.onpointerdown=e=>{sigDrawing=true;sigDirty=true;const [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);c.setPointerCapture?.(e.pointerId)};c.onpointermove=e=>{if(!sigDrawing)return;const [x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke()};c.onpointerup=c.onpointercancel=()=>sigDrawing=false;}
+function clearSignature(){initSignaturePad()}
+function completeSignature(){if(!activeSignatureDoc)return;if(!sigName.value.trim()){sigStatus.textContent='Enter the signer name.';return}if(!sigConsent.checked){sigStatus.textContent='Customer consent must be checked before signing.';return}if(!sigDirty){sigStatus.textContent='Please sign inside the signature box.';return}const c=document.getElementById('signaturePad'),signed={...activeSignatureDoc.data,status:'Signed',approved:activeSignatureDoc.kind==='estimate',signature:{name:sigName.value.trim(),signedAt:new Date().toISOString(),image:c.toDataURL('image/png'),consent:true},documentSnapshot:JSON.stringify(activeSignatureDoc.data)};if(activeSignatureDoc.kind==='estimate'){const a=JSON.parse(localStorage.getItem('hvac_estimates')||'[]');a.unshift(signed);localStorage.setItem('hvac_estimates',JSON.stringify(a.slice(0,100)));localStorage.setItem('hvac_last_approved_estimate',JSON.stringify(signed));sigStatus.innerHTML='✅ Estimate approved and electronically signed. <button class="primary" onclick="convertApprovedEstimateToInvoice()">Convert to Invoice</button>';}else{const a=JSON.parse(localStorage.getItem('hvac_invoices')||'[]');a.unshift(signed);localStorage.setItem('hvac_invoices',JSON.stringify(a.slice(0,100)));sigStatus.textContent='✅ Invoice electronically signed and saved to the customer record.';}renderEstimates();renderInvoices();}
+function convertApprovedEstimateToInvoice(){const x=JSON.parse(localStorage.getItem('hvac_last_approved_estimate')||'null');if(!x)return;go('invoices');newInvoice();invCustomer.value=x.customer||'';invPhone.value=x.phone||'';invEmail.value=x.email||'';invAddress.value=x.address||'';invNotes.value=`Approved Estimate ${x.number}\n${x.notes||''}`;invTax.value=x.tax||0;invoiceDiscount=x.discount||0;invoiceLines.innerHTML='';(x.items||[]).forEach(i=>addInvoiceLine(i));recalcInvoice();invoiceStatus.textContent='Created from customer-approved estimate '+x.number+'.';}
+renderInvoices=function(){const a=JSON.parse(localStorage.getItem('hvac_invoices')||'[]'),b=document.getElementById('savedInvoices');if(!b)return;b.innerHTML=a.length?a.map(x=>`<div class="saved-card"><b>${x.number}</b> <span class="doc-status ${x.signature?'signed':''}">${x.signature?'SIGNED':'DRAFT'}</span><span>${x.customer||'Customer'} • ${x.date||''}</span><div class="total-line"><span>Total</span><strong>${money(x.total)}</strong></div>${x.signature?`<span>Signed by ${x.signature.name} • ${new Date(x.signature.signedAt).toLocaleString()}</span>`:''}</div>`).join(''):'<div class="muted">No saved invoices yet.</div>';}
+renderEstimates=function(){const a=JSON.parse(localStorage.getItem('hvac_estimates')||'[]'),b=document.getElementById('savedEstimates');if(!b)return;b.innerHTML=a.length?a.map(x=>`<div class="saved-card"><b>${x.number}</b> <span class="doc-status ${x.signature?'signed':''}">${x.signature?'APPROVED + SIGNED':'DRAFT'}</span><span>${x.customer||'Customer'} • ${x.date||''}</span><div class="total-line"><span>Total</span><strong>${money(x.total)}</strong></div>${x.signature?`<span>Signed by ${x.signature.name} • ${new Date(x.signature.signedAt).toLocaleString()}</span>`:''}</div>`).join(''):'<div class="muted">No saved estimates yet.</div>';}
+document.addEventListener('DOMContentLoaded',()=>{renderServiceOffice();});
+
+</script>
+<div id="categoryMenu" class="slide-menu" onclick="if(event.target===this)closeCategoryMenu()">
+  <div class="slide-panel">
+    <div id="categoryMain">
+      <div class="slide-head">
+        <h2>Categories</h2>
+        <button class="slide-close" onclick="closeCategoryMenu()">✕</button>
+      </div>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🔋</span><span>Capacitors</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">⚙️</span><span>Contactors</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🌀</span><span>Motors</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🌡️</span><span>Thermostats</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🧼</span><span>Filters</span></span><span>›</span></button>
+      <button class="slide-item" onclick="openUnitsSub()"><span class="left"><span class="ico">📦</span><span>Units & Accessories</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('toolsHub');closeCategoryMenu()"><span class="left"><span class="ico">🛠️</span><span>Tools & Resources</span></span><span>›</span></button>
+    </div>
+
+    <div id="unitsSub" class="slide-sub">
+      <button class="back-link" onclick="closeUnitsSub()">← Back</button>
+      <div class="slide-head">
+        <h2>Units & Accessories</h2>
+        <button class="slide-close" onclick="closeCategoryMenu()">✕</button>
+      </div>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">❄️</span><span>AC Units</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🔥</span><span>Heat Pumps</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🧊</span><span>Air Handlers</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">📺</span><span>Mini Splits</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">〰️</span><span>Ductless Systems</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🧰</span><span>Accessories</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🔧</span><span>Installation Parts</span></span><span>›</span></button>
+      <button class="slide-item" onclick="go('store');closeCategoryMenu()"><span class="left"><span class="ico">🧽</span><span>Maintenance Kits</span></span><span>›</span></button>
+
+      <div class="policy-card" style="margin-top:14px">
+        <div class="policy-icon">🤖</div>
+        <div>
+          <h3>Need help choosing?</h3>
+          <p>Use HVAC Doctor AI to narrow the right type of unit or accessory.</p>
+          <button class="primary" style="margin-top:8px" onclick="go('ai');closeCategoryMenu()">Ask AI Assistant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

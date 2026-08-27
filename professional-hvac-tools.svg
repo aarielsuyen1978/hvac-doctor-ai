@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+<defs><linearGradient id="b" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#163b53"/><stop offset="1" stop-color="#071722"/></linearGradient><linearGradient id="m" x1="0" x2="1"><stop stop-color="#dce6eb"/><stop offset=".5" stop-color="#7e919c"/><stop offset="1" stop-color="#edf4f7"/></linearGradient></defs>
+<rect width="400" height="260" rx="28" fill="url(#b)"/>
+<circle cx="330" cy="45" r="80" fill="#25c8ff" opacity=".09"/>
+<g transform="translate(67 24) rotate(-18 130 105)">
+<path d="M74 20c30-15 66-4 84 23l-37 37 29 29 38-38c17 33 5 74-27 93-24 14-53 12-75-2l-65 65c-11 11-29 11-40 0s-11-29 0-40l65-65c-14-22-16-51-2-75 8-13 18-22 30-27z" fill="url(#m)"/>
+<circle cx="1" cy="207" r="11" fill="#193b4e"/>
+</g>
+<g transform="translate(225 72) rotate(22 55 65)">
+<rect x="43" y="8" width="25" height="146" rx="12" fill="#ff8a32"/>
+<path d="M28 13h55l18 24-18 24H28L10 37z" fill="url(#m)"/>
+<rect x="49" y="111" width="13" height="49" rx="6" fill="#b95418"/>
+</g>
+<text x="25" y="235" fill="#eaf8ff" font-family="Arial,sans-serif" font-size="17" font-weight="700">Professional HVAC Tools</text>
+</svg>

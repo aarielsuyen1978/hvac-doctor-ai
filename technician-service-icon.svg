@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180">
+<defs>
+ <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#123449"/><stop offset="1" stop-color="#071722"/></linearGradient>
+ <linearGradient id="body" x1="0" x2="1"><stop stop-color="#f7fbfd"/><stop offset=".6" stop-color="#d7e3e9"/><stop offset="1" stop-color="#a9bac4"/></linearGradient>
+</defs>
+<rect width="220" height="180" rx="28" fill="url(#bg)"/>
+<circle cx="178" cy="30" r="52" fill="#20c7ff" opacity=".10"/>
+<g transform="translate(20 43)">
+ <path d="M12 30h103l30 24h26c12 0 20 8 20 20v29H5V46c0-9 7-16 7-16z" fill="url(#body)" stroke="#6f8794" stroke-width="2"/>
+ <path d="M114 33h25l27 21h-52z" fill="#183d52"/>
+ <rect x="27" y="43" width="55" height="32" rx="5" fill="#e9f4f9"/>
+ <rect x="89" y="43" width="20" height="32" rx="5" fill="#e9f4f9"/>
+ <circle cx="48" cy="103" r="17" fill="#091016" stroke="#617985" stroke-width="4"/>
+ <circle cx="48" cy="103" r="7" fill="#cad7dd"/>
+ <circle cx="146" cy="103" r="17" fill="#091016" stroke="#617985" stroke-width="4"/>
+ <circle cx="146" cy="103" r="7" fill="#cad7dd"/>
+ <circle cx="33" cy="59" r="13" fill="#0b87d5"/>
+ <path d="M33 49v20M23 59h20M26 52l14 14M40 52L26 66" stroke="#ddf7ff" stroke-width="2.3" stroke-linecap="round"/>
+ <text x="52" y="58" font-family="Arial,sans-serif" font-size="12" font-weight="800" fill="#092437">HVAC</text>
+ <text x="52" y="71" font-family="Arial,sans-serif" font-size="9.5" font-weight="800" fill="#0b91d4">DOCTOR AI</text>
+</g>
+</svg>
